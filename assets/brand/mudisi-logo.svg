@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 415" role="img" aria-label="Mudisi Parts &amp; Spares">
+  <defs>
+    <style>
+      .gear { fill: #1e3a5f; }
+      .hub  { fill: #ffffff; }
+      .dot  { fill: #1e3a5f; }
+      .rule { stroke: #1e3a5f; stroke-width: 1.5; fill: none; }
+      .txt-main { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-weight: 800; fill: #1e3a5f; text-anchor: middle; letter-spacing: 5; }
+      .txt-sub  { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-weight: 600; fill: #1e3a5f; text-anchor: middle; letter-spacing: 4; }
+    </style>
+  </defs>
+
+  <!-- Large top gear (12 teeth, outer r=72, inner r=54) -->
+  <g transform="translate(160,88)">
+    <polygon class="gear" points="-7.55,-53.47 -5.93,-53.67 -5.03,-71.82 5.03,-71.82 5.93,-53.67 20.19,-50.08 21.71,-49.45 31.55,-64.72 40.27,-59.68 31.97,-43.52 42.53,-33.28 43.52,-31.97 59.68,-40.27 64.72,-31.55 49.45,-21.71 53.47,-7.55 53.67,-5.93 71.82,-5.03 71.82,5.03 53.67,5.93 50.08,20.19 49.45,21.71 64.72,31.55 59.68,40.27 43.52,31.97 33.28,42.53 31.97,43.52 40.27,59.68 31.55,64.72 21.71,49.45 7.55,53.47 5.93,53.67 5.03,71.82 -5.03,71.82 -5.93,53.67 -20.19,50.08 -21.71,49.45 -31.55,64.72 -40.27,59.68 -31.97,43.52 -42.53,33.28 -43.52,31.97 -59.68,40.27 -64.72,31.55 -49.45,21.71 -53.47,7.55 -53.67,5.93 -71.82,5.03 -71.82,-5.03 -53.67,-5.93 -50.08,-20.19 -49.45,-21.71 -64.72,-31.55 -59.68,-40.27 -43.52,-31.97 -33.28,-42.53 -31.97,-43.52 -40.27,-59.68 -31.55,-64.72 -21.71,-49.45"/>
+    <circle class="hub" r="24"/>
+    <circle class="dot" r="10"/>
+  </g>
+
+  <!-- Divider line below large gear -->
+  <line class="rule" x1="30" y1="166" x2="290" y2="166"/>
+
+  <!-- MUDISI wordmark -->
+  <text class="txt-main" x="160" y="258" font-size="82">MUDISI</text>
+
+  <!-- Wing rules flanking PARTS & SPARES -->
+  <line class="rule" x1="22" y1="276" x2="72" y2="276"/>
+  <text class="txt-sub"  x="160" y="290" font-size="29">PARTS &amp; SPARES</text>
+  <line class="rule" x1="248" y1="276" x2="298" y2="276"/>
+
+  <!-- Small bottom gear (9 teeth, outer r=44, inner r=33) -->
+  <g transform="translate(160,360)">
+    <polygon class="gear" points="-6.14,-32.42 -4.82,-32.65 -4.68,-43.75 4.68,-43.75 4.82,-32.65 16.14,-28.78 17.29,-28.11 24.54,-36.52 31.71,-30.51 24.68,-21.91 30.87,-11.68 31.31,-10.42 42.27,-12.21 43.90,-2.99 32.99,-0.92 31.15,10.90 30.68,12.15 40.23,17.82 35.55,25.93 25.86,20.50 16.86,28.37 15.70,29.03 19.36,39.51 10.56,42.71 6.64,32.33 -5.32,32.57 -6.64,32.33 -10.56,42.71 -19.36,39.51 -15.70,29.03 -25.01,21.53 -25.86,20.50 -35.55,25.93 -40.23,17.82 -30.68,12.15 -33.00,0.41 -32.99,-0.92 -43.90,-2.99 -42.27,-12.21 -31.31,-10.42 -25.54,-20.89 -24.68,-21.91 -31.71,-30.51 -24.54,-36.52 -17.29,-28.11"/>
+    <circle class="hub" r="15"/>
+    <circle class="dot" r="6"/>
+  </g>
+</svg>
