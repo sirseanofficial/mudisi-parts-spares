@@ -286,26 +286,33 @@ form.querySelectorAll('input, textarea, select').forEach(field => {
 function setupRouteLine() {
   const path = document.querySelector('#route-line');
   if (!path) return;
-  const length = path.getTotalLength ? path.getTotalLength() : 300;
-  path.style.strokeDasharray = length;
-  path.style.strokeDashoffset = length;
-  path.style.transition = 'stroke-dashoffset 2s cubic-bezier(0.16,1,0.3,1)';
 
-  const mapObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        setTimeout(() => { path.style.strokeDashoffset = 0; }, 400);
-        const anim = document.getElementById('route-anim');
-        if (anim) {
-          setTimeout(() => { try { anim.beginElement(); } catch(e){} }, 500);
+  // Get total length after a small delay to ensure SVG is painted
+  setTimeout(() => {
+    let length = 300;
+    try { length = path.getTotalLength(); } catch(e) {}
+
+    // Start hidden
+    path.style.strokeDasharray = length;
+    path.style.strokeDashoffset = length;
+    path.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(0.16,1,0.3,1)';
+
+    const mapObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setTimeout(() => { path.style.strokeDashoffset = 0; }, 300);
+          const anim = document.getElementById('route-anim');
+          if (anim) {
+            setTimeout(() => { try { anim.beginElement(); } catch(e){} }, 600);
+          }
+          mapObs.unobserve(entry.target);
         }
-        mapObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.4 });
+      });
+    }, { threshold: 0.3 });
 
-  const container = document.querySelector('.route-map-container');
-  if (container) mapObs.observe(container);
+    const container = document.querySelector('.route-map-container');
+    if (container) mapObs.observe(container);
+  }, 200);
 }
 
 if (document.readyState === 'loading') {
