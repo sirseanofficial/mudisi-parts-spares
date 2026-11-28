@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" role="img" aria-label="Mudisi">
+  <defs>
+    <linearGradient id="mm-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#9ea3af"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="mm-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb135"/>
+      <stop offset="1" stop-color="#f59300"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Gear -->
+  <g transform="translate(22 24)">
+    <circle r="16" fill="url(#mm-amber)"/>
+    <g fill="url(#mm-amber)">
+      <rect x="-2.2" y="-21" width="4.4" height="8" rx="1"/>
+      <rect x="-2.2" y="-21" width="4.4" height="8" rx="1" transform="rotate(45)"/>
+      <rect x="-2.2" y="-21" width="4.4" height="8" rx="1" transform="rotate(90)"/>
+      <rect x="-2.2" y="-21" width="4.4" height="8" rx="1" transform="rotate(135)"/>
+      <rect x="-2.2" y="-21" width="4.4" height="8" rx="1" transform="rotate(180)"/>
+      <rect x="-2.2" y="-21" width="4.4" height="8" rx="1" transform="rotate(225)"/>
+      <rect x="-2.2" y="-21" width="4.4" height="8" rx="1" transform="rotate(270)"/>
+      <rect x="-2.2" y="-21" width="4.4" height="8" rx="1" transform="rotate(315)"/>
+    </g>
+    <circle r="6.5" fill="#0d1420"/>
+    <text x="0" y="4.5"
+          font-family="'Barlow Condensed', 'Impact', Arial Narrow, sans-serif"
+          font-weight="900"
+          font-size="14"
+          text-anchor="middle"
+          fill="url(#mm-amber)">M</text>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="48" y="30"
+        font-family="'Barlow Condensed', 'Impact', Arial Narrow, sans-serif"
+        font-weight="900"
+        font-size="26"
+        letter-spacing="0.5"
+        fill="url(#mm-chrome)">MUDISI</text>
+  <text x="48" y="43"
+        font-family="'Inter', system-ui, sans-serif"
+        font-weight="700"
+        font-size="7.5"
+        letter-spacing="3.6"
+        fill="#e7eaf0">PARTS &amp; SPARES</text>
+</svg>

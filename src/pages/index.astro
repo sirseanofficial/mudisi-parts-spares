@@ -1,14 +1,19 @@
 ---
-import { business } from '../data/business';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Mudisi Parts & Spares — Heavy Vehicle Parts in Harare';
+const description =
+  'Trusted since 1997 for truck, bus and commercial vehicle parts in Harare. We source from South Africa so your fleet gets the right part, the first time.';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>{business.tradingName}</title>
-  </head>
-  <body>
-    <h1>{business.tradingName}</h1>
-    <p>Scaffold stub — Task 1 complete.</p>
-  </body>
-</html>
+
+<BaseLayout title={title} description={description}>
+  <section class="container" style="padding-block: 4rem;">
+    <p class="eyebrow">Home — placeholder</p>
+    <h1 class="chrome-text" style="font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.95;">
+      Mudisi Parts &amp; Spares
+    </h1>
+    <p style="margin-top: 1rem; color: var(--text-dim); max-width: 55ch;">
+      Base layout wired. Hero and sections land in the next tasks.
+    </p>
+  </section>
+</BaseLayout>

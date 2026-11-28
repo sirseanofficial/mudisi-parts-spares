@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb135"/>
+      <stop offset="1" stop-color="#f59300"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="10" fill="#0d1420"/>
+  <g transform="translate(32 32)" fill="url(#g)">
+    <circle r="20"/>
+    <g>
+      <rect x="-3" y="-27" width="6" height="10" rx="1.5"/>
+      <rect x="-3" y="-27" width="6" height="10" rx="1.5" transform="rotate(45)"/>
+      <rect x="-3" y="-27" width="6" height="10" rx="1.5" transform="rotate(90)"/>
+      <rect x="-3" y="-27" width="6" height="10" rx="1.5" transform="rotate(135)"/>
+      <rect x="-3" y="-27" width="6" height="10" rx="1.5" transform="rotate(180)"/>
+      <rect x="-3" y="-27" width="6" height="10" rx="1.5" transform="rotate(225)"/>
+      <rect x="-3" y="-27" width="6" height="10" rx="1.5" transform="rotate(270)"/>
+      <rect x="-3" y="-27" width="6" height="10" rx="1.5" transform="rotate(315)"/>
+    </g>
+  </g>
+  <circle cx="32" cy="32" r="8" fill="#0d1420"/>
+  <text x="32" y="37"
+        font-family="'Barlow Condensed', 'Impact', Arial Narrow, sans-serif"
+        font-weight="900"
+        font-size="16"
+        text-anchor="middle"
+        fill="url(#g)">M</text>
+</svg>
