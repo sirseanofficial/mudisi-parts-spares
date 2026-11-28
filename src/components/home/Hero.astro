@@ -1,0 +1,283 @@
+---
+import { Image } from 'astro:assets';
+import heroImg from '../../assets/photos/hero-mining-truck.jpg';
+---
+
+<section class="hero" data-hero>
+  <div class="hero__image-wrap">
+    <Image
+      src={heroImg}
+      alt="Heavy haul truck on a mine road at dusk — the kind of fleet Mudisi keeps running"
+      widths={[768, 1200, 1600, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      quality={78}
+      class="hero__image"
+      data-hero-img
+    />
+    <div class="hero__vignette" aria-hidden="true"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__content container">
+    <p class="hero__eyebrow">Since 1997 · Harare · Zimbabwe</p>
+    <h1 class="hero__title">
+      <span class="hero__title-line">Heavy-duty</span>
+      <span class="hero__title-line">parts. <span class="hero__title-chrome">Delivered.</span></span>
+    </h1>
+    <p class="hero__sub">
+      Genuine and aftermarket parts for every major truck, bus and 4×4 — sourced from South Africa,
+      in your workshop in 2–5 days.
+    </p>
+    <div class="hero__ctas">
+      <a href="/request" class="btn btn-amber">Request a part</a>
+      <a href="/parts" class="btn btn-ghost">Browse catalogue →</a>
+    </div>
+  </div>
+
+  <div class="hero__meta" aria-hidden="true">
+    <span class="hero__meta-item">29 yrs</span>
+    <span class="hero__meta-dot"></span>
+    <span class="hero__meta-item">19 brands</span>
+    <span class="hero__meta-dot"></span>
+    <span class="hero__meta-item">SA → Harare · 2–5 days</span>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="hero__scroll-label">Scroll</span>
+    <span class="hero__scroll-line"></span>
+  </div>
+
+  <div class="hero__hazard" aria-hidden="true"></div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(100svh - 64px);
+    color: var(--text);
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    padding-block: 4rem 6rem;
+  }
+
+  @media (min-width: 900px) {
+    .hero { min-height: calc(100svh - 76px); }
+  }
+
+  /* Image + overlays */
+  .hero__image-wrap {
+    position: absolute;
+    inset: -8% 0 0 0;
+    z-index: -2;
+    will-change: transform;
+  }
+
+  .hero__image-wrap :global(img),
+  .hero__image {
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .hero__vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 30%, transparent 0%, rgba(7, 9, 15, 0.35) 55%, rgba(7, 9, 15, 0.9) 100%),
+      linear-gradient(to top, var(--void) 0%, rgba(7, 9, 15, 0.7) 35%, rgba(7, 9, 15, 0.3) 70%, rgba(7, 9, 15, 0.5) 100%);
+    z-index: -1;
+  }
+
+  .hero__grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.05  0 0 0 0 0.05  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>");
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Content */
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+  }
+
+  .hero__eyebrow {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero__eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--amber);
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 11vw, 8rem);
+    line-height: 0.88;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0 0 1.5rem;
+    color: var(--text);
+    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .hero__title-line { display: block; }
+
+  .hero__title-chrome {
+    background: linear-gradient(180deg, #ffffff 0%, #c7ccd4 48%, #8a9099 60%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .hero__sub {
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--text-dim);
+    max-width: 52ch;
+    margin-bottom: 2rem;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  /* Meta row — bottom-right on desktop */
+  .hero__meta {
+    position: absolute;
+    right: var(--pad-x);
+    bottom: 5.5rem;
+    display: none;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    z-index: 1;
+  }
+  .hero__meta-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--amber);
+    border-radius: 999px;
+  }
+  @media (min-width: 900px) {
+    .hero__meta { display: inline-flex; }
+  }
+
+  /* Scroll indicator */
+  .hero__scroll {
+    position: absolute;
+    left: var(--pad-x);
+    bottom: 1.75rem;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    z-index: 1;
+  }
+  .hero__scroll-line {
+    display: block;
+    width: 1px;
+    height: 56px;
+    background: linear-gradient(to bottom, var(--amber) 0%, transparent 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero__scroll-line::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 3px;
+    height: 10px;
+    background: var(--amber);
+    animation: hero-scroll-dash 1.6s var(--ease-out) infinite;
+  }
+  @keyframes hero-scroll-dash {
+    0%   { transform: translateY(-12px); opacity: 0; }
+    30%  { opacity: 1; }
+    100% { transform: translateY(56px); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scroll-line::after { animation: none; display: none; }
+  }
+
+  /* Bottom hazard stripe */
+  .hero__hazard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--amber) 0 10px,
+      var(--coal) 10px 20px
+    );
+    z-index: 2;
+  }
+</style>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('.hero__image-wrap');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (wrap && !reduce.matches) {
+    let latest = 0;
+    let ticking = false;
+
+    const onScroll = () => {
+      latest = window.scrollY;
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          wrap.style.transform = `translate3d(0, ${latest * 0.22}px, 0)`;
+          ticking = false;
+        });
+      }
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    reduce.addEventListener('change', (e) => {
+      if (e.matches) {
+        wrap.style.transform = '';
+        window.removeEventListener('scroll', onScroll);
+      }
+    });
+  }
+</script>
