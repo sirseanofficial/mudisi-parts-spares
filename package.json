@@ -1,0 +1,41 @@
+{
+  "name": "mudisi-parts-spares",
+  "version": "3.0.0",
+  "description": "Mudisi Parts & Spares — premium industrial preview site built with Astro.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sirseanofficial/mudisi-parts-spares.git"
+  },
+  "author": "Novantis <nyanhangasean@gmail.com>",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/sirseanofficial/mudisi-parts-spares/issues"
+  },
+  "homepage": "https://mudisi.novantis.co.zw",
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "sharp@0.35.6": true,
+    "esbuild@0.27.7": true,
+    "esbuild@0.25.12": true
+  }
+}
