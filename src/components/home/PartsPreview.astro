@@ -1,0 +1,158 @@
+---
+import { homeCategories } from '../../data/categories';
+
+const icons: Record<string, string> = {
+  engine: '<path d="M4 12h3l2-3h6l2 3h3v3h-2l-2 3H9l-2-3H4z" stroke-width="1.5"/><circle cx="13" cy="12" r="2.2" stroke-width="1.5"/>',
+  brake: '<circle cx="12" cy="12" r="8" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" stroke-width="1.5"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke-width="1.5"/>',
+  suspension: '<path d="M5 20V4M19 20V4M7 6h10M7 10h10M7 14h10M7 18h10" stroke-width="1.5"/>',
+  gearbox: '<rect x="4" y="6" width="16" height="12" rx="1.5" stroke-width="1.5"/><path d="M8 10v4M12 10v4M16 10v4M4 14h16" stroke-width="1.5"/>',
+  spark: '<path d="M13 3L6 13h4l-1 8 7-10h-4l1-8z" stroke-width="1.5" stroke-linejoin="round"/>',
+  body: '<path d="M3 15l2-6a2 2 0 0 1 2-1.4h10a2 2 0 0 1 2 1.4l2 6v3h-3a2 2 0 0 1-4 0h-4a2 2 0 0 1-4 0H3v-3z" stroke-width="1.5"/><circle cx="7" cy="18" r="1.5" stroke-width="1.5"/><circle cx="17" cy="18" r="1.5" stroke-width="1.5"/>',
+};
+---
+
+<section class="parts-preview" aria-labelledby="parts-preview-h">
+  <div class="container">
+    <header class="parts-preview__head">
+      <p class="eyebrow">Parts catalogue</p>
+      <h2 id="parts-preview-h" class="parts-preview__title">What we stock.</h2>
+      <p class="parts-preview__sub">Six families of parts, hundreds of SKUs across each. Can&apos;t see it? Ask — we&apos;ll source it.</p>
+    </header>
+
+    <ul class="parts-preview__grid">
+      {homeCategories.map((cat) => (
+        <li class="tile">
+          <a href={`/parts#${cat.slug}`} class="tile__link">
+            <div class="tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" set:html={icons[cat.icon] ?? ''}></svg>
+            </div>
+            <h3 class="tile__name">{cat.name}</h3>
+            <p class="tile__count">{cat.examples.length}+ items <span class="tile__arrow" aria-hidden="true">→</span></p>
+            <span class="tile__accent" aria-hidden="true"></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="parts-preview__foot">
+      <a href="/parts" class="btn btn-ghost">See the full catalogue →</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .parts-preview {
+    background: var(--void);
+    padding-block: 5rem 4rem;
+  }
+
+  .parts-preview__head { margin-bottom: 2.5rem; max-width: 60ch; }
+
+  .parts-preview__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0.75rem 0 0.75rem;
+    color: var(--text);
+  }
+
+  .parts-preview__sub {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 55ch;
+  }
+
+  .parts-preview__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .tile {
+    background: var(--coal);
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+
+  .tile__link {
+    display: block;
+    padding: 1.75rem 1.5rem;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+    min-height: 180px;
+  }
+
+  .tile__icon {
+    width: 40px;
+    height: 40px;
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+  .tile__icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    stroke-linecap: round;
+  }
+
+  .tile__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .tile__count {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .tile__arrow {
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .tile__accent {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--amber);
+    transform: translateY(100%);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .tile__link:hover { background: var(--coal-2); }
+  .tile__link:hover .tile__count { color: var(--text); }
+  .tile__link:hover .tile__arrow { transform: translateX(3px); }
+  .tile__link:hover .tile__accent { transform: translateY(0); }
+  .tile__link:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+
+  .parts-preview__foot {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  @media (min-width: 640px) {
+    .parts-preview__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .parts-preview__grid { grid-template-columns: repeat(3, 1fr); }
+    .tile__link { padding: 2.25rem 1.75rem; min-height: 220px; }
+    .tile__name { font-size: 1.5rem; }
+    .tile__icon { width: 44px; height: 44px; }
+  }
+</style>

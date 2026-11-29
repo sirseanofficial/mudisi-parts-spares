@@ -1,0 +1,119 @@
+---
+---
+
+<section class="fleet" aria-labelledby="fleet-h">
+  <div class="fleet__pattern" aria-hidden="true"></div>
+  <div class="container fleet__inner">
+    <div class="fleet__col fleet__col--text">
+      <p class="fleet__eyebrow">For fleet operators</p>
+      <h2 id="fleet-h" class="fleet__title">
+        Have a fleet?<br/>We&apos;ve got the parts.
+      </h2>
+      <p class="fleet__sub">
+        Volvo, Scania, MAN, SHACMAN, Howo, DAF — truck-level pricing on volume orders.
+        2–5 day delivery from South Africa, $100 minimum.
+      </p>
+    </div>
+    <div class="fleet__col fleet__col--cta">
+      <a href="/request" class="btn btn-dark fleet__btn">Request a fleet quote →</a>
+      <p class="fleet__call">
+        or call <a href="tel:+263783925536">+263 78 392 5536</a>
+      </p>
+    </div>
+  </div>
+  <div class="fleet__hazard" aria-hidden="true"></div>
+</section>
+
+<style>
+  .fleet {
+    position: relative;
+    background: var(--amber);
+    color: var(--amber-ink);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .fleet__pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 24px);
+    z-index: -1;
+  }
+
+  .fleet__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 3.5rem;
+    align-items: center;
+  }
+
+  .fleet__eyebrow {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.75rem;
+  }
+
+  .fleet__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.9;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .fleet__sub {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    max-width: 48ch;
+    opacity: 0.88;
+  }
+
+  .fleet__col--cta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .fleet__btn {
+    font-size: 1rem;
+    padding: 1rem 1.75rem;
+  }
+
+  .fleet__call {
+    font-size: 0.95rem;
+    opacity: 0.88;
+  }
+  .fleet__call a {
+    color: var(--amber-ink);
+    font-weight: 700;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .fleet__hazard {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: repeating-linear-gradient(-45deg, var(--amber-ink) 0 10px, var(--amber) 10px 20px);
+    opacity: 0.55;
+  }
+
+  @media (min-width: 900px) {
+    .fleet__inner {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4rem;
+      padding-block: 5rem;
+    }
+    .fleet__col--cta { align-items: flex-end; text-align: right; }
+  }
+</style>
