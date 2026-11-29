@@ -1,14 +1,29 @@
 ---
 import { Image } from 'astro:assets';
 import heroImg from '../../assets/photos/hero-mining-truck.jpg';
-import { getStats } from '../../data/stats';
-import { brands } from '../../data/brands';
+import { business } from '../../data/business';
 
-const years = getStats()[0].value;
+const shipments = [
+  { status: 'landed',     brand: 'Howo',     part: '371 cylinder head',    loc: 'in Harare' },
+  { status: 'in-transit', brand: 'Volvo',    part: 'FH clutch kit',        loc: 'in transit' },
+  { status: 'at-border',  brand: 'Toyota',   part: 'Hilux brake pads',     loc: 'at Beitbridge' },
+  { status: 'sourcing',   brand: 'Scania',   part: 'turbocharger',         loc: 'in Johannesburg' },
+  { status: 'landed',     brand: 'Mercedes', part: 'Actros alternator',    loc: 'in Harare' },
+  { status: 'in-transit', brand: 'Isuzu',    part: 'KB250 steering rack',  loc: 'in transit' },
+  { status: 'landed',     brand: 'MAN',      part: 'TGS brake chambers',   loc: 'in Harare' },
+  { status: 'sourcing',   brand: 'Ford',     part: 'Ranger wheel bearing', loc: 'in Pretoria' },
+];
+
+const statusLabel: Record<string, string> = {
+  landed: 'IN HARARE',
+  'in-transit': 'IN TRANSIT',
+  'at-border': 'AT BEITBRIDGE',
+  sourcing: 'SOURCING',
+};
 ---
 
 <section class="hero" data-hero>
-  <div class="hero__image-wrap">
+  <div class="hero__image-wrap" data-hero-wrap>
     <Image
       src={heroImg}
       alt="Heavy haul truck on a mine road at dusk — the kind of fleet Mudisi keeps running"
@@ -20,15 +35,19 @@ const years = getStats()[0].value;
       class="hero__image"
       data-hero-img
     />
+    <div class="hero__beam" aria-hidden="true"></div>
     <div class="hero__vignette" aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
   </div>
 
   <div class="hero__content container">
-    <p class="hero__eyebrow">Since 1997 · Harare · Zimbabwe</p>
+    <p class="hero__status" data-hero-status data-fallback={business.hours.weekdays}>
+      <span class="hero__status-dot" aria-hidden="true"></span>
+      <span class="hero__status-text">{business.hours.weekdays}</span>
+    </p>
     <h1 class="hero__title">
       <span class="hero__title-line">Heavy-duty</span>
-      <span class="hero__title-line">parts. <span class="hero__title-chrome">Delivered.</span></span>
+      <span class="hero__title-line">parts. <span class="hero__title-chrome" data-hero-chrome>Delivered.</span></span>
     </h1>
     <p class="hero__sub">
       Genuine and aftermarket parts for every major truck, bus and 4×4 — sourced from South Africa,
@@ -40,17 +59,30 @@ const years = getStats()[0].value;
     </div>
   </div>
 
-  <div class="hero__meta" aria-hidden="true">
-    <span class="hero__meta-item">{years} yrs</span>
-    <span class="hero__meta-dot"></span>
-    <span class="hero__meta-item">{brands.length} brands</span>
-    <span class="hero__meta-dot"></span>
-    <span class="hero__meta-item">SA → Harare · 2–5 days</span>
-  </div>
-
-  <div class="hero__scroll" aria-hidden="true">
-    <span class="hero__scroll-label">Scroll</span>
-    <span class="hero__scroll-line"></span>
+  <div class="hero__ticker" aria-label="Live shipments in flight">
+    <span class="hero__ticker-label" aria-hidden="true">
+      <span class="hero__ticker-live">LIVE</span>
+      <span class="hero__ticker-live-dot"></span>
+      Shipments in flight
+    </span>
+    <div class="hero__ticker-viewport">
+      <ul class="hero__ticker-track" data-hero-ticker>
+        {shipments.map((s) => (
+          <li class="hero__ticker-item">
+            <span class={`hero__ticker-tag hero__ticker-tag--${s.status}`}>{statusLabel[s.status]}</span>
+            <span class="hero__ticker-text"><strong>{s.brand}</strong> {s.part} · {s.loc}</span>
+            <span class="hero__ticker-sep" aria-hidden="true">·</span>
+          </li>
+        ))}
+        {shipments.map((s) => (
+          <li class="hero__ticker-item" aria-hidden="true">
+            <span class={`hero__ticker-tag hero__ticker-tag--${s.status}`}>{statusLabel[s.status]}</span>
+            <span class="hero__ticker-text"><strong>{s.brand}</strong> {s.part} · {s.loc}</span>
+            <span class="hero__ticker-sep">·</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 
   <div class="hero__hazard" aria-hidden="true"></div>
@@ -65,11 +97,13 @@ const years = getStats()[0].value;
     isolation: isolate;
     display: flex;
     align-items: flex-end;
-    padding-block: 4rem 6rem;
+    padding-block: 4rem 7rem;
+    --mx: 50%;
+    --my: 40%;
   }
 
   @media (min-width: 900px) {
-    .hero { min-height: calc(100svh - 76px); }
+    .hero { min-height: calc(100svh - 76px); padding-bottom: 8rem; }
   }
 
   /* Image + overlays */
@@ -78,6 +112,12 @@ const years = getStats()[0].value;
     inset: -8% 0 0 0;
     z-index: -2;
     will-change: transform;
+    animation: hero-settle 1600ms var(--ease-out) both;
+  }
+
+  @keyframes hero-settle {
+    0%   { transform: scale(1.06) translate3d(0, -1.5%, 0); filter: brightness(0.75); }
+    100% { transform: scale(1)    translate3d(0, 0, 0);     filter: brightness(1); }
   }
 
   .hero__image-wrap :global(img),
@@ -88,13 +128,32 @@ const years = getStats()[0].value;
     object-position: center 35%;
   }
 
+  /* Cursor-reactive headlight beam */
+  .hero__beam {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        circle 420px at var(--mx) var(--my),
+        rgba(255, 176, 46, 0.42) 0%,
+        rgba(255, 176, 46, 0.18) 28%,
+        rgba(255, 176, 46, 0) 62%
+      );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out);
+    z-index: 0;
+  }
+  .hero[data-beam='on'] .hero__beam { opacity: 1; }
+
   .hero__vignette {
     position: absolute;
     inset: 0;
     background:
       radial-gradient(ellipse at 70% 30%, transparent 0%, rgba(7, 9, 15, 0.35) 55%, rgba(7, 9, 15, 0.9) 100%),
       linear-gradient(to top, var(--void) 0%, rgba(7, 9, 15, 0.7) 35%, rgba(7, 9, 15, 0.3) 70%, rgba(7, 9, 15, 0.5) 100%);
-    z-index: -1;
+    z-index: 1;
   }
 
   .hero__grain {
@@ -104,34 +163,64 @@ const years = getStats()[0].value;
     mix-blend-mode: overlay;
     opacity: 0.35;
     pointer-events: none;
-    z-index: -1;
+    z-index: 2;
   }
 
   /* Content */
   .hero__content {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     max-width: 100%;
+    animation: hero-content-rise 900ms var(--ease-out) 150ms both;
   }
 
-  .hero__eyebrow {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 0.78rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 1.25rem;
+  @keyframes hero-content-rise {
+    0%   { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Open-now status chip */
+  .hero__status {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
+    padding: 0.4rem 0.75rem 0.4rem 0.6rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text);
   }
-  .hero__eyebrow::before {
-    content: '';
+
+  .hero__status-dot {
     display: inline-block;
-    width: 28px;
-    height: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #9aa0a9;
+    box-shadow: 0 0 0 4px rgba(154, 160, 169, 0.14);
+  }
+  .hero__status[data-open='true'] .hero__status-dot {
+    background: #4ade80;
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14);
+    animation: hero-status-pulse 2.2s ease-in-out infinite;
+  }
+  .hero__status[data-open='closing-soon'] .hero__status-dot {
     background: var(--amber);
+    box-shadow: 0 0 0 4px rgba(255, 176, 46, 0.18);
+    animation: hero-status-pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes hero-status-pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14); }
+    50%      { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0.22); }
   }
 
   .hero__title {
@@ -148,12 +237,25 @@ const years = getStats()[0].value;
 
   .hero__title-line { display: block; }
 
+  /* Scroll-linked chrome shimmer */
   .hero__title-chrome {
-    background: linear-gradient(180deg, #ffffff 0%, #c7ccd4 48%, #8a9099 60%, #ffffff 100%);
+    background-image: linear-gradient(
+      100deg,
+      #ffffff 0%,
+      #c7ccd4 28%,
+      #ffffff 46%,
+      #ffb02e 52%,
+      #ffffff 58%,
+      #8a9099 76%,
+      #ffffff 100%
+    );
+    background-size: 320% 100%;
+    background-position: var(--shimmer, 10%) 50%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+    transition: background-position 120ms linear;
   }
 
   .hero__sub {
@@ -170,75 +272,109 @@ const years = getStats()[0].value;
     gap: 0.9rem;
   }
 
-  /* Meta row — bottom-right on desktop */
-  .hero__meta {
+  /* Shipments ticker */
+  .hero__ticker {
     position: absolute;
-    right: var(--pad-x);
-    bottom: 5.5rem;
-    display: none;
-    align-items: center;
-    gap: 0.9rem;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    z-index: 3;
+    display: flex;
+    align-items: stretch;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.5) 100%);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 0.78rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    z-index: 1;
-  }
-  .hero__meta-dot {
-    width: 4px;
-    height: 4px;
-    background: var(--amber);
-    border-radius: 999px;
-  }
-  @media (min-width: 900px) {
-    .hero__meta { display: inline-flex; }
-  }
-
-  /* Scroll indicator */
-  .hero__scroll {
-    position: absolute;
-    left: var(--pad-x);
-    bottom: 1.75rem;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-display);
-    font-weight: 800;
     font-size: 0.72rem;
-    letter-spacing: 0.35em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-dim);
-    z-index: 1;
-  }
-  .hero__scroll-line {
-    display: block;
-    width: 1px;
-    height: 56px;
-    background: linear-gradient(to bottom, var(--amber) 0%, transparent 100%);
-    position: relative;
     overflow: hidden;
   }
-  .hero__scroll-line::after {
-    content: '';
-    position: absolute;
-    left: -1px;
-    top: 0;
-    width: 3px;
-    height: 10px;
+
+  .hero__ticker-label {
+    display: none;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem 0.7rem var(--pad-x);
+    font-weight: 800;
+    color: var(--text);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    letter-spacing: 0.22em;
+  }
+  @media (min-width: 720px) {
+    .hero__ticker-label { display: inline-flex; }
+  }
+
+  .hero__ticker-live {
+    color: var(--amber);
+    font-weight: 800;
+    letter-spacing: 0.3em;
+  }
+  .hero__ticker-live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
     background: var(--amber);
-    animation: hero-scroll-dash 1.6s var(--ease-out) infinite;
+    box-shadow: 0 0 0 3px rgba(255, 176, 46, 0.2);
+    animation: hero-status-pulse 2.2s ease-in-out infinite;
+    margin-right: 0.25rem;
   }
-  @keyframes hero-scroll-dash {
-    0%   { transform: translateY(-12px); opacity: 0; }
-    30%  { opacity: 1; }
-    100% { transform: translateY(56px); opacity: 0; }
+
+  .hero__ticker-viewport {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .hero__scroll-line::after { animation: none; display: none; }
+
+  .hero__ticker-track {
+    display: inline-flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    white-space: nowrap;
+    animation: hero-ticker-slide 55s linear infinite;
   }
+  .hero__ticker:hover .hero__ticker-track { animation-play-state: paused; }
+
+  @keyframes hero-ticker-slide {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+
+  .hero__ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+  }
+  .hero__ticker-item strong {
+    color: var(--text);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero__ticker-sep { color: rgba(255, 255, 255, 0.2); margin-left: 0.6rem; }
+
+  .hero__ticker-tag {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    border: 1px solid currentColor;
+    text-transform: uppercase;
+  }
+  .hero__ticker-tag--landed     { color: #4ade80; }
+  .hero__ticker-tag--in-transit { color: #60a5fa; }
+  .hero__ticker-tag--at-border  { color: var(--amber); }
+  .hero__ticker-tag--sourcing   { color: #c084fc; }
 
   /* Bottom hazard stripe */
   .hero__hazard {
@@ -252,15 +388,32 @@ const years = getStats()[0].value;
       var(--amber) 0 10px,
       var(--coal) 10px 20px
     );
-    z-index: 2;
+    z-index: 4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__image-wrap,
+    .hero__content,
+    .hero__ticker-track,
+    .hero__ticker-live-dot,
+    .hero__status[data-open='true'] .hero__status-dot,
+    .hero__status[data-open='closing-soon'] .hero__status-dot {
+      animation: none !important;
+    }
+    .hero__title-chrome { transition: none; }
+    .hero__beam { display: none; }
   }
 </style>
 
 <script>
-  const wrap = document.querySelector<HTMLElement>('.hero__image-wrap');
+  const section = document.querySelector<HTMLElement>('[data-hero]');
+  const wrap = document.querySelector<HTMLElement>('[data-hero-wrap]');
+  const chrome = document.querySelector<HTMLElement>('[data-hero-chrome]');
+  const status = document.querySelector<HTMLElement>('[data-hero-status]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (wrap && !reduce.matches) {
+  /* ── 1. Parallax + chrome shimmer on scroll ──────────────────────── */
+  if (section && !reduce.matches) {
     let latest = 0;
     let ticking = false;
 
@@ -269,7 +422,12 @@ const years = getStats()[0].value;
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(() => {
-          wrap.style.transform = `translate3d(0, ${latest * 0.22}px, 0)`;
+          if (wrap) wrap.style.transform = `translate3d(0, ${latest * 0.22}px, 0)`;
+          if (chrome) {
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docH > 0 ? Math.min(1, latest / docH) : 0;
+            chrome.style.setProperty('--shimmer', `${10 + pct * 150}%`);
+          }
           ticking = false;
         });
       }
@@ -277,11 +435,83 @@ const years = getStats()[0].value;
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    reduce.addEventListener('change', (e) => {
-      if (e.matches) {
-        wrap.style.transform = '';
-        window.removeEventListener('scroll', onScroll);
-      }
-    });
   }
+
+  /* ── 2. Cursor-reactive headlight beam ───────────────────────────── */
+  if (section && !reduce.matches && window.matchMedia('(hover: hover)').matches) {
+    let beamTicking = false;
+    let mx = 50, my = 40;
+
+    const onMove = (e: PointerEvent) => {
+      const rect = section.getBoundingClientRect();
+      mx = ((e.clientX - rect.left) / rect.width) * 100;
+      my = ((e.clientY - rect.top) / rect.height) * 100;
+      if (!beamTicking) {
+        beamTicking = true;
+        requestAnimationFrame(() => {
+          section.style.setProperty('--mx', `${mx}%`);
+          section.style.setProperty('--my', `${my}%`);
+          beamTicking = false;
+        });
+      }
+    };
+
+    section.addEventListener('pointerenter', () => section.setAttribute('data-beam', 'on'));
+    section.addEventListener('pointerleave', () => section.removeAttribute('data-beam'));
+    section.addEventListener('pointermove', onMove);
+  }
+
+  /* ── 3. Live "Open now" status chip (Africa/Harare) ──────────────── */
+  function parseHHMM(s: string): number {
+    const [h, m] = s.split(':').map(Number);
+    return h * 60 + (m || 0);
+  }
+
+  const schedule: Record<number, { open: number; close: number } | null> = {
+    0: null,                                    // Sun
+    1: { open: parseHHMM('08:00'), close: parseHHMM('17:00') },  // Mon
+    2: { open: parseHHMM('08:00'), close: parseHHMM('17:00') },
+    3: { open: parseHHMM('08:00'), close: parseHHMM('17:00') },
+    4: { open: parseHHMM('08:00'), close: parseHHMM('17:00') },
+    5: { open: parseHHMM('08:00'), close: parseHHMM('17:00') },
+    6: { open: parseHHMM('08:00'), close: parseHHMM('13:00') },  // Sat
+  };
+  const dayName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+  function updateStatus() {
+    if (!status) return;
+    const text = status.querySelector<HTMLElement>('.hero__status-text');
+    if (!text) return;
+
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Harare' }));
+    const dow = now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const today = schedule[dow];
+
+    if (today && mins >= today.open && mins < today.close) {
+      const remaining = today.close - mins;
+      const hrs = Math.floor(remaining / 60);
+      const mm = remaining % 60;
+      const soon = remaining <= 60;
+      status.setAttribute('data-open', soon ? 'closing-soon' : 'true');
+      text.textContent = soon
+        ? `Open · closes in ${remaining}m`
+        : `Open now · closes in ${hrs}h ${String(mm).padStart(2, '0')}m`;
+    } else {
+      // find next open day
+      for (let i = 1; i <= 7; i++) {
+        const d = (dow + i) % 7;
+        const slot = schedule[d];
+        if (slot) {
+          const label = i === 1 ? 'tomorrow' : dayName[d];
+          status.setAttribute('data-open', 'false');
+          text.textContent = `Closed · opens ${label} 08:00`;
+          return;
+        }
+      }
+    }
+  }
+
+  updateStatus();
+  setInterval(updateStatus, 60_000);
 </script>
