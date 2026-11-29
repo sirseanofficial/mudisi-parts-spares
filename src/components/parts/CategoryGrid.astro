@@ -1,0 +1,302 @@
+---
+import { categories } from '../../data/categories';
+
+const icons: Record<string, string> = {
+  engine: '<path d="M4 12h3l2-3h6l2 3h3v3h-2l-2 3H9l-2-3H4z" stroke-width="1.5"/><circle cx="13" cy="12" r="2.2" stroke-width="1.5"/>',
+  brake: '<circle cx="12" cy="12" r="8" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" stroke-width="1.5"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke-width="1.5"/>',
+  suspension: '<path d="M5 20V4M19 20V4M7 6h10M7 10h10M7 14h10M7 18h10" stroke-width="1.5"/>',
+  gearbox: '<rect x="4" y="6" width="16" height="12" rx="1.5" stroke-width="1.5"/><path d="M8 10v4M12 10v4M16 10v4M4 14h16" stroke-width="1.5"/>',
+  spark: '<path d="M13 3L6 13h4l-1 8 7-10h-4l1-8z" stroke-width="1.5" stroke-linejoin="round"/>',
+  filter: '<path d="M4 6h16l-5 7v5l-6 2v-7z" stroke-width="1.5" stroke-linejoin="round"/>',
+  body: '<path d="M3 15l2-6a2 2 0 0 1 2-1.4h10a2 2 0 0 1 2 1.4l2 6v3h-3a2 2 0 0 1-4 0h-4a2 2 0 0 1-4 0H3v-3z" stroke-width="1.5"/><circle cx="7" cy="18" r="1.5" stroke-width="1.5"/><circle cx="17" cy="18" r="1.5" stroke-width="1.5"/>',
+};
+---
+
+<section class="cat-grid-sec" aria-labelledby="cat-h">
+  <div class="container">
+    <header class="cat-grid-sec__head">
+      <p class="eyebrow">By category</p>
+      <h2 id="cat-h" class="cat-grid-sec__title">
+        Seven families. <span class="chrome-text">Hundreds of SKUs.</span>
+      </h2>
+      <p class="cat-grid-sec__sub">
+        Tap a card to see example items we stock. Don&apos;t see what you need?
+        <a href="/request" class="cat-grid-sec__link">Send us the part number →</a>
+      </p>
+    </header>
+
+    <ul class="cat-grid">
+      {categories.map((cat) => (
+        <li class="cat-card-wrap">
+          <details class="cat-card" id={cat.slug}>
+            <summary class="cat-card__sum">
+              <div class="cat-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" set:html={icons[cat.icon] ?? ''}></svg>
+              </div>
+              <div class="cat-card__text">
+                <h3 class="cat-card__name">{cat.name}</h3>
+                <p class="cat-card__blurb">{cat.blurb}</p>
+                <p class="cat-card__meta">
+                  <span>{cat.examples.length}+ items</span>
+                  <span class="cat-card__sep" aria-hidden="true">·</span>
+                  <span class="cat-card__hint">
+                    <span class="cat-card__hint-closed">Show stock →</span>
+                    <span class="cat-card__hint-open">Hide stock ↑</span>
+                  </span>
+                </p>
+              </div>
+              <span class="cat-card__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="cat-card__body">
+              <ul class="cat-card__items">
+                {cat.examples.map((ex) => (
+                  <li class="cat-card__item">
+                    <span class="cat-card__item-dot" aria-hidden="true"></span>
+                    {ex}
+                  </li>
+                ))}
+              </ul>
+              <a href="/request" class="btn btn-amber cat-card__cta">Request a {cat.name.toLowerCase().replace(/s$/, '')} →</a>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cat-grid-sec {
+    background: var(--void);
+    padding-block: 4rem;
+  }
+
+  .cat-grid-sec__head {
+    max-width: 62ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .cat-grid-sec__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0.75rem 0 0.75rem;
+    color: var(--text);
+  }
+
+  .cat-grid-sec__sub {
+    color: var(--text-dim);
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  .cat-grid-sec__link {
+    color: var(--amber);
+    font-weight: 600;
+    border-bottom: 1px solid currentColor;
+    margin-left: 0.25rem;
+  }
+
+  /* Grid of cards */
+  .cat-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .cat-card {
+    background: var(--coal);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background var(--dur-fast) var(--ease-out);
+  }
+  .cat-card[open] {
+    border-color: var(--amber);
+    background: var(--coal-2);
+  }
+  .cat-card:hover:not([open]) {
+    border-color: var(--line-strong);
+  }
+
+  /* Summary */
+  .cat-card__sum {
+    list-style: none;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.25rem;
+    align-items: start;
+    padding: 1.5rem;
+    cursor: pointer;
+  }
+  .cat-card__sum::-webkit-details-marker { display: none; }
+
+  .cat-card__sum:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+    border-radius: var(--r-md);
+  }
+
+  .cat-card__icon {
+    width: 40px;
+    height: 40px;
+    color: var(--amber);
+    flex-shrink: 0;
+  }
+  .cat-card__icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    stroke-linecap: round;
+  }
+
+  .cat-card__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    line-height: 1.1;
+  }
+
+  .cat-card__blurb {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+    max-width: 60ch;
+  }
+
+  .cat-card__meta {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .cat-card__sep { opacity: 0.5; }
+  .cat-card__hint-open { display: none; }
+  .cat-card[open] .cat-card__hint-closed { display: none; }
+  .cat-card[open] .cat-card__hint-open { display: inline; }
+
+  .cat-card__chevron {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background var(--dur-fast) var(--ease-out);
+  }
+  .cat-card__chevron::before,
+  .cat-card__chevron::after {
+    content: '';
+    position: absolute;
+    background: var(--text);
+    transition: transform var(--dur-fast) var(--ease-out),
+                opacity var(--dur-fast) var(--ease-out);
+  }
+  .cat-card__chevron::before {
+    width: 12px;
+    height: 2px;
+  }
+  .cat-card__chevron::after {
+    width: 2px;
+    height: 12px;
+  }
+  .cat-card[open] .cat-card__chevron {
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+  .cat-card[open] .cat-card__chevron::before { background: var(--amber-ink); }
+  .cat-card[open] .cat-card__chevron::after { opacity: 0; transform: rotate(90deg); }
+
+  /* Body */
+  .cat-card__body {
+    padding: 0 1.5rem 1.75rem 1.5rem;
+    border-top: 1px dashed var(--line);
+    margin-top: 0.25rem;
+    padding-top: 1.5rem;
+  }
+
+  .cat-card__items {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .cat-card__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    font-size: 0.98rem;
+  }
+  .cat-card__item-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--amber);
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .cat-card__cta { align-self: flex-start; }
+
+  @media (min-width: 640px) {
+    .cat-card__items { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .cat-grid-sec { padding-block: 6rem; }
+    .cat-card__sum { padding: 2rem; gap: 2rem; }
+    .cat-card__name { font-size: 1.6rem; }
+    .cat-card__items { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .cat-card,
+    .cat-card__chevron,
+    .cat-card__chevron::before,
+    .cat-card__chevron::after {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Auto-open the details matching the URL hash (deep-link support)
+  const hash = window.location.hash.replace('#', '');
+  if (hash) {
+    const el = document.getElementById(hash);
+    if (el instanceof HTMLDetailsElement) {
+      el.open = true;
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  // Re-apply on hashchange (if user clicks an in-page anchor)
+  window.addEventListener('hashchange', () => {
+    const next = window.location.hash.replace('#', '');
+    if (!next) return;
+    const el = document.getElementById(next);
+    if (el instanceof HTMLDetailsElement) {
+      el.open = true;
+    }
+  });
+</script>

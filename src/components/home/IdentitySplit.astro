@@ -1,0 +1,155 @@
+---
+import { Image } from 'astro:assets';
+import identityImg from '../../assets/photos/identity-landcruiser.jpg';
+import { business } from '../../data/business';
+---
+
+<section class="identity" aria-labelledby="identity-h">
+  <div class="identity__inner container">
+    <div class="identity__media">
+      <Image
+        src={identityImg}
+        alt="A Toyota Land Cruiser at Mudisi — one of the heavy-use fleet vehicles we keep running"
+        widths={[480, 720, 1080, 1440]}
+        sizes="(min-width: 900px) 50vw, 100vw"
+        quality={78}
+        class="identity__img"
+      />
+      <div class="identity__media-frame" aria-hidden="true"></div>
+      <div class="identity__badge" aria-hidden="true">
+        <span class="identity__badge-year">1997</span>
+        <span class="identity__badge-label">Founded</span>
+      </div>
+    </div>
+
+    <div class="identity__prose">
+      <p class="eyebrow">Who we are</p>
+      <h2 id="identity-h" class="identity__title">
+        The <span class="chrome-text">parts people</span> Harare&apos;s workshops call first.
+      </h2>
+      <p class="identity__body">
+        {business.tradingName} has kept trucks, buses and 4×4s on Zimbabwe&apos;s roads since 1997.
+        Run day-to-day by workshop people — not catalogue clerks — we source directly from
+        South Africa so the part you need lands in your bay in <strong>2 to 5 days</strong>,
+        not 2 to 5 weeks.
+      </p>
+      <p class="identity__body">
+        Toyota Land Cruiser, Hino, Isuzu, Scania, UD, Mitsubishi Fuso — if it carries
+        weight for a living, we&apos;ve probably already got it on the shelf or on the way.
+      </p>
+      <div class="identity__ctas">
+        <a href="/parts" class="btn btn-ghost">See what we stock →</a>
+        <a href="/request" class="btn btn-amber">Request a part</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .identity {
+    background: var(--void);
+    padding-block: 5rem;
+  }
+
+  .identity__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  /* Media */
+  .identity__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-width: 520px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .identity__media :global(img),
+  .identity__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--r-md);
+  }
+
+  .identity__media-frame {
+    position: absolute;
+    inset: -14px -14px 24px 24px;
+    border: 1px solid var(--amber);
+    border-radius: var(--r-md);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .identity__badge {
+    position: absolute;
+    left: -8px;
+    bottom: -18px;
+    background: var(--amber);
+    color: var(--amber-ink);
+    padding: 0.75rem 1rem;
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1;
+    border-radius: var(--r-sm);
+    box-shadow: 0 8px 24px rgba(245, 147, 0, 0.25);
+  }
+  .identity__badge-year {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+  .identity__badge-label {
+    margin-top: 0.3rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* Prose */
+  .identity__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0.75rem 0 1.5rem;
+    color: var(--text);
+  }
+
+  .identity__body {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    max-width: 55ch;
+  }
+  .identity__body strong {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .identity__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 900px) {
+    .identity { padding-block: 7rem; }
+    .identity__inner {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+    }
+    .identity__media { margin-inline: 0; }
+  }
+</style>

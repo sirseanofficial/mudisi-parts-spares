@@ -1,0 +1,226 @@
+---
+import { business } from '../../data/business';
+
+const mapsQuery = encodeURIComponent(business.address.full);
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
+const embedUrl = `https://maps.google.com/maps?q=${mapsQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+---
+
+<section class="visit" aria-labelledby="visit-h">
+  <div class="container visit__inner">
+    <div class="visit__copy">
+      <p class="eyebrow">Visit the counter</p>
+      <h2 id="visit-h" class="visit__title">
+        Come to <span class="chrome-text">Highlands.</span>
+      </h2>
+      <p class="visit__sub">
+        We&apos;re a workshop-first operation — walk in, we&apos;ll pull the part. Cash, swipe or EFT.
+      </p>
+
+      <dl class="visit__details">
+        <div class="visit__row">
+          <dt class="visit__k">Address</dt>
+          <dd class="visit__v">
+            {business.address.street}<br/>
+            {business.address.suburb}, {business.address.city}<br/>
+            {business.address.country}
+          </dd>
+        </div>
+
+        <div class="visit__row">
+          <dt class="visit__k">Hours</dt>
+          <dd class="visit__v">
+            {business.hours.weekdays}<br/>
+            {business.hours.saturday}<br/>
+            <span class="visit__v-faint">{business.hours.sunday}</span>
+          </dd>
+        </div>
+
+        <div class="visit__row">
+          <dt class="visit__k">Phone</dt>
+          <dd class="visit__v">
+            <a href={`tel:${business.phoneDial}`}>{business.phoneDisplay}</a>
+          </dd>
+        </div>
+
+        <div class="visit__row">
+          <dt class="visit__k">WhatsApp</dt>
+          <dd class="visit__v">
+            <a href={business.whatsappLink} target="_blank" rel="noopener">Message us</a> ·
+            <a href={business.whatsappGroupLink} target="_blank" rel="noopener">Join the group</a>
+          </dd>
+        </div>
+
+        <div class="visit__row">
+          <dt class="visit__k">Email</dt>
+          <dd class="visit__v">
+            <a href={`mailto:${business.email}`}>{business.email}</a>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="visit__ctas">
+        <a href={directionsUrl} class="btn btn-amber" target="_blank" rel="noopener">Get directions →</a>
+        <a href="/request" class="btn btn-ghost">Request a part</a>
+      </div>
+    </div>
+
+    <div class="visit__map-wrap">
+      <iframe
+        class="visit__map"
+        src={embedUrl}
+        title={`Map to ${business.tradingName} — ${business.address.full}`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+      <div class="visit__map-frame" aria-hidden="true"></div>
+      <div class="visit__map-tag" aria-hidden="true">
+        <span class="visit__map-tag-dot"></span>
+        <span class="visit__map-tag-label">Mudisi · Highlands</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    background: var(--void);
+    padding-block: 5rem;
+  }
+
+  .visit__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .visit__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0.75rem 0 1rem;
+    color: var(--text);
+  }
+
+  .visit__sub {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    max-width: 48ch;
+    margin-bottom: 2rem;
+  }
+
+  .visit__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .visit__row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .visit__k {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    padding-top: 0.15rem;
+  }
+
+  .visit__v {
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .visit__v a {
+    color: var(--text);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .visit__v a:hover { color: var(--amber); border-color: var(--amber); }
+  .visit__v-faint { color: var(--text-faint); }
+
+  .visit__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Map */
+  .visit__map-wrap {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--coal);
+  }
+
+  .visit__map {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+    filter: grayscale(0.2) contrast(1.05) brightness(0.95);
+  }
+
+  .visit__map-frame {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(245, 147, 0, 0.4);
+    border-radius: calc(var(--r-md) - 4px);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .visit__map-tag {
+    position: absolute;
+    left: 1.25rem;
+    top: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.85rem;
+    background: var(--void);
+    border: 1px solid var(--amber);
+    border-radius: var(--r-sm);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .visit__map-tag-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--amber);
+    box-shadow: 0 0 0 4px rgba(245, 147, 0, 0.25);
+  }
+
+  @media (min-width: 900px) {
+    .visit { padding-block: 7rem; }
+    .visit__inner {
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+    }
+    .visit__map-wrap { aspect-ratio: 5 / 4; }
+  }
+</style>

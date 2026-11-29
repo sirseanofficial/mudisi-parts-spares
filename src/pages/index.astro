@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import StatsStrip from '../components/home/StatsStrip.astro';
+import IdentitySplit from '../components/home/IdentitySplit.astro';
+import BrandsMarquee from '../components/home/BrandsMarquee.astro';
+import PartsPreview from '../components/home/PartsPreview.astro';
+import FleetCTA from '../components/home/FleetCTA.astro';
+import RouteMap from '../components/home/RouteMap.astro';
+import VisitSection from '../components/home/VisitSection.astro';
+
+const title = 'Mudisi Parts & Spares — Heavy Vehicle Parts in Harare';
+const description =
+  'Trusted since 1997 for truck, bus and commercial vehicle parts in Harare. We source from South Africa so your fleet gets the right part, the first time.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero />
+  <StatsStrip />
+  <IdentitySplit />
+  <BrandsMarquee />
+  <PartsPreview />
+  <RouteMap />
+  <FleetCTA />
+  <VisitSection />
+</BaseLayout>

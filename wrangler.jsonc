@@ -6,6 +6,13 @@
     "enabled": true
   },
   "assets": {
-    "directory": "."
-  }
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "mudisi.novantis.co.zw/*",
+      "zone_name": "novantis.co.zw"
+    }
+  ]
 }

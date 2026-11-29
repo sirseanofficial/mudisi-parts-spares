@@ -1,0 +1,111 @@
+---
+import { getStats } from '../../data/stats';
+const stats = getStats();
+---
+
+<section class="stats" aria-label="By the numbers" data-stats>
+  <div class="container stats__grid">
+    {stats.map((s) => (
+      <div class="stats__tile">
+        <div
+          class="stats__num-wrap"
+          aria-label={`${s.prefix ?? ''}${s.value}${s.suffix ?? ''} ${s.label}`}
+        >
+          {s.prefix && <span class="stats__prefix" aria-hidden="true">{s.prefix}</span>}
+          <span class="stats__num chrome-text" data-count-to={s.value} aria-hidden="true">{s.value}</span>
+          {s.suffix && <span class="stats__suffix" aria-hidden="true">{s.suffix}</span>}
+        </div>
+        <p class="stats__label">{s.label}</p>
+      </div>
+    ))}
+  </div>
+  <div class="hazard-stripe" aria-hidden="true"></div>
+</section>
+
+<style>
+  .stats {
+    background: var(--coal);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 0;
+    position: relative;
+  }
+
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    padding-block: 2.5rem;
+  }
+
+  .stats__tile {
+    padding: 1.25rem 1rem;
+    text-align: center;
+    position: relative;
+  }
+  .stats__tile + .stats__tile::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15%;
+    bottom: 15%;
+    width: 1px;
+    background: var(--line);
+  }
+  /* Keep odd columns' left border clear on 2-col grid */
+  .stats__tile:nth-child(2n+1)::before { content: none; }
+  /* On mobile grid wraps to 2 cols - the 3rd tile should have a top border */
+  .stats__tile:nth-child(n+3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .stats__num-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.1em;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 10vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stats__prefix,
+  .stats__suffix {
+    color: var(--amber);
+    font-size: 0.5em;
+    font-weight: 800;
+  }
+  .stats__prefix { margin-right: -0.1em; }
+  .stats__suffix { margin-left: -0.02em; }
+
+  .stats__num {
+    display: inline-block;
+    min-width: 1ch;
+  }
+
+  .stats__label {
+    margin-top: 0.75rem;
+    color: var(--text-dim);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 720px) {
+    .stats__grid {
+      grid-template-columns: repeat(4, 1fr);
+      padding-block: 3.5rem;
+    }
+    .stats__tile:nth-child(n+3) { border-top: none; }
+    .stats__tile:nth-child(2n+1)::before { content: ''; }
+    .stats__tile:nth-child(1)::before { content: none; }
+  }
+</style>
+
+<script>
+  import { initStatsCounter } from '../../scripts/stats-counter';
+  initStatsCounter(document.querySelector('[data-stats]'));
+</script>

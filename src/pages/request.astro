@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RequestForm from '../components/request/RequestForm.astro';
+import VisitSection from '../components/home/VisitSection.astro';
+import { business } from '../data/business';
+
+const title = 'Request a part — WhatsApp us the details | Mudisi Parts & Spares';
+const description =
+  'Tell us what you need in four short steps — vehicle, part, your details, review. Then tap send on WhatsApp. Usual reply time: within the hour on a weekday.';
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Hero strip -->
+  <section class="rfq-hero">
+    <div class="rfq-hero__pattern" aria-hidden="true"></div>
+    <div class="container rfq-hero__inner">
+      <p class="eyebrow">Request a part</p>
+      <h1 class="rfq-hero__title">
+        Tell us what you need. <span class="chrome-text">We&apos;ll come back with options.</span>
+      </h1>
+      <p class="rfq-hero__sub">
+        No account, no sign-up. The form below opens WhatsApp with your request pre-filled — you still choose whether to hit send.
+      </p>
+      <ul class="rfq-hero__meta">
+        <li class="rfq-hero__meta-item">
+          <span class="rfq-hero__meta-k">Reply time</span>
+          <span class="rfq-hero__meta-v">Under 1 hour · weekdays</span>
+        </li>
+        <li class="rfq-hero__meta-item">
+          <span class="rfq-hero__meta-k">Sourced from</span>
+          <span class="rfq-hero__meta-v">South Africa · daily</span>
+        </li>
+        <li class="rfq-hero__meta-item">
+          <span class="rfq-hero__meta-k">Delivered in</span>
+          <span class="rfq-hero__meta-v">2–5 working days</span>
+        </li>
+      </ul>
+    </div>
+    <div class="hazard-stripe" aria-hidden="true"></div>
+  </section>
+
+  <RequestForm />
+
+  <!-- Alt channels -->
+  <section class="rfq-alt" aria-labelledby="rfq-alt-h">
+    <div class="container">
+      <h2 id="rfq-alt-h" class="rfq-alt__title">Prefer another way?</h2>
+      <p class="rfq-alt__sub">Three doors in. Same team on the other side.</p>
+      <ul class="rfq-alt__grid">
+        <li class="rfq-alt__card">
+          <span class="rfq-alt__k">Phone</span>
+          <a href={`tel:${business.phoneDial}`} class="rfq-alt__v">{business.phoneDisplay}</a>
+          <p class="rfq-alt__hint">Weekdays 08:00–17:00 · Saturday till 13:00.</p>
+        </li>
+        <li class="rfq-alt__card">
+          <span class="rfq-alt__k">WhatsApp</span>
+          <a href={business.whatsappLink} target="_blank" rel="noopener" class="rfq-alt__v">Message us</a>
+          <p class="rfq-alt__hint">Send a photo, part number, or the symptom. We&apos;ll figure it out.</p>
+        </li>
+        <li class="rfq-alt__card">
+          <span class="rfq-alt__k">Walk in</span>
+          <a href="#visit" class="rfq-alt__v">10 Glen Carron Ave →</a>
+          <p class="rfq-alt__hint">Highlands, Harare. We&apos;ll pull it from the shelf.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div id="visit"></div>
+  <VisitSection />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .rfq-hero {
+    position: relative;
+    background: linear-gradient(180deg, var(--coal) 0%, var(--void) 100%);
+    padding-block: 6rem 4rem;
+    overflow: hidden;
+  }
+  .rfq-hero__pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(245, 147, 0, 0.08) 0%, transparent 55%),
+      repeating-linear-gradient(90deg, rgba(139, 148, 164, 0.03) 0 1px, transparent 1px 40px);
+  }
+  .rfq-hero__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .rfq-hero__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 6.5vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0.75rem 0 1.25rem;
+    color: var(--text);
+    max-width: 20ch;
+  }
+  .rfq-hero__sub {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    line-height: 1.55;
+    max-width: 58ch;
+    margin-bottom: 2.5rem;
+  }
+  .rfq-hero__meta {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .rfq-hero__meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .rfq-hero__meta-k {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .rfq-hero__meta-v {
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  /* Alt channels */
+  .rfq-alt {
+    background: var(--coal);
+    border-top: 1px solid var(--line);
+    padding-block: 4rem;
+  }
+  .rfq-alt__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .rfq-alt__sub {
+    color: var(--text-dim);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .rfq-alt__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .rfq-alt__card {
+    background: var(--coal-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background var(--dur-fast) var(--ease-out);
+  }
+  .rfq-alt__card:hover {
+    border-color: var(--amber);
+    background: rgba(245, 147, 0, 0.04);
+  }
+  .rfq-alt__k {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .rfq-alt__v {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--text);
+    border-bottom: 1px solid var(--line-strong);
+    width: fit-content;
+  }
+  .rfq-alt__v:hover {
+    color: var(--amber);
+    border-color: var(--amber);
+  }
+  .rfq-alt__hint {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .rfq-hero__meta { grid-template-columns: repeat(3, 1fr); gap: 1rem 2.5rem; }
+    .rfq-alt__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .rfq-hero { padding-block: 8rem 5rem; }
+    .rfq-alt { padding-block: 6rem; }
+  }
+</style>

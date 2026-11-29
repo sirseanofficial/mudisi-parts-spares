@@ -1,0 +1,96 @@
+---
+import { brands } from '../../data/brands';
+---
+
+<section class="marquee" aria-label="Brands we stock" data-marquee>
+  <div class="hazard-stripe" aria-hidden="true"></div>
+
+  <div class="marquee__viewport">
+    <div class="marquee__track" data-marquee-track>
+      <ul class="marquee__row">
+        {brands.map((b, i) => (
+          <>
+            <li class="marquee__item">{b.name}</li>
+            {i < brands.length - 1 && <li class="marquee__sep" aria-hidden="true">+</li>}
+          </>
+        ))}
+        <li class="marquee__sep" aria-hidden="true">+</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hazard-stripe hazard-stripe--flip" aria-hidden="true"></div>
+</section>
+
+<style>
+  .marquee {
+    background: var(--coal-2);
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .marquee__viewport {
+    padding-block: 2rem;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  }
+
+  .marquee__track {
+    display: inline-flex;
+    will-change: transform;
+    white-space: nowrap;
+  }
+
+  .marquee__row {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+
+  .marquee__item {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #ffffff 0%, #c7ccd4 48%, #8a9099 60%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .marquee__sep {
+    color: var(--amber);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    line-height: 1;
+    opacity: 0.85;
+    user-select: none;
+  }
+
+  .hazard-stripe--flip {
+    transform: scaleY(-1);
+  }
+
+  /* Reduced motion fallback: static native-scroll strip */
+  .marquee.is-static .marquee__viewport {
+    overflow-x: auto;
+  }
+  .marquee.is-static .marquee__track {
+    transform: none !important;
+  }
+</style>
+
+<script>
+  import { initMarquee } from '../../scripts/marquee';
+  initMarquee(document.querySelector('[data-marquee]'), { speedPxPerSec: 55 });
+</script>

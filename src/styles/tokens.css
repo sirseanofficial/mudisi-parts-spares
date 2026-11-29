@@ -1,0 +1,69 @@
+:root {
+  /* Surfaces */
+  --void: #07090f;
+  --coal: #0d1420;
+  --coal-2: #141c2c;
+  --coal-3: #1c253a;
+
+  /* Accent */
+  --amber: #f59300;
+  --amber-hot: #ffb135;
+  --amber-glow: rgba(245, 147, 0, 0.22);
+  --amber-ink: #1a1000;
+
+  /* Text */
+  --text: #e7eaf0;
+  --text-dim: #8b94a4;
+  --text-faint: #4d5467;
+
+  /* Hairlines */
+  --line: rgba(231, 234, 240, 0.08);
+  --line-strong: rgba(231, 234, 240, 0.18);
+
+  /* Chrome gradient (used via background-image) */
+  --chrome: linear-gradient(180deg, #ffffff 0%, #d5d7dd 32%, #8e9299 54%, #ffffff 86%);
+  --chrome-warm: linear-gradient(180deg, #f6ede0 0%, #d4c9b7 40%, #8a8070 60%, #f8eedc 100%);
+
+  /* Hazard stripe (amber/black 45deg) */
+  --hazard: repeating-linear-gradient(135deg, var(--amber) 0 10px, var(--void) 10px 20px);
+
+  /* Type */
+  --font-display: 'Barlow Condensed', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-h1: clamp(2.75rem, 7vw, 7.5rem);
+  --fs-h2: clamp(2.25rem, 4.5vw, 4.5rem);
+  --fs-h3: clamp(1.5rem, 2.4vw, 2.25rem);
+  --fs-eyebrow: 0.75rem;
+  --fs-body: 1rem;
+  --fs-body-lg: 1.125rem;
+  --fs-small: 0.8125rem;
+
+  --lh-tight: 0.9;
+  --lh-snug: 1.1;
+  --lh-body: 1.55;
+
+  --ls-eyebrow: 0.25em;
+  --ls-tight: -0.01em;
+  --ls-display: -0.02em;
+
+  /* Spacing */
+  --pad-x: clamp(1.25rem, 4vw, 4rem);
+  --section-y: clamp(4rem, 8vw, 8rem);
+  --gap: clamp(1rem, 2vw, 2rem);
+
+  /* Radii */
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-fast: 180ms;
+  --dur: 480ms;
+  --dur-slow: 820ms;
+
+  /* Container */
+  --maxw: 84rem;
+}

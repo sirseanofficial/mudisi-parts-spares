@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" role="img" aria-label="Mudisi Parts & Spares">
+  <defs>
+    <linearGradient id="mudisi-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#d8dbe2"/>
+      <stop offset="0.55" stop-color="#7f8591"/>
+      <stop offset="0.75" stop-color="#b9bdc6"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="mudisi-ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb135"/>
+      <stop offset="0.6" stop-color="#f59300"/>
+      <stop offset="1" stop-color="#c76b00"/>
+    </linearGradient>
+    <linearGradient id="mudisi-ovalshine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3344"/>
+      <stop offset="0.5" stop-color="#0d1420"/>
+      <stop offset="1" stop-color="#05080e"/>
+    </linearGradient>
+    <radialGradient id="mudisi-ovalgloss" cx="0.35" cy="0.15" r="0.9">
+      <stop offset="0" stop-color="rgba(255,255,255,0.18)"/>
+      <stop offset="0.4" stop-color="rgba(255,255,255,0.02)"/>
+      <stop offset="1" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Gear peeking from behind the top -->
+  <g transform="translate(260 46)">
+    <g fill="url(#mudisi-ribbon)">
+      <circle r="38"/>
+      <!-- 10 teeth -->
+      <g>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5"/>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5" transform="rotate(36)"/>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5" transform="rotate(72)"/>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5" transform="rotate(108)"/>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5" transform="rotate(144)"/>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5" transform="rotate(180)"/>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5" transform="rotate(216)"/>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5" transform="rotate(252)"/>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5" transform="rotate(288)"/>
+        <rect x="-5" y="-50" width="10" height="16" rx="1.5" transform="rotate(324)"/>
+      </g>
+    </g>
+    <circle r="18" fill="#0d1420"/>
+    <circle r="7" fill="url(#mudisi-ribbon)"/>
+  </g>
+
+  <!-- Main oval (clipped to hide gear bottom) -->
+  <ellipse cx="260" cy="170" rx="240" ry="110" fill="url(#mudisi-ovalshine)" stroke="#000" stroke-width="2"/>
+  <ellipse cx="260" cy="170" rx="240" ry="110" fill="url(#mudisi-ovalgloss)"/>
+
+  <!-- Orange ribbon sweep (two arcs crossing the oval) -->
+  <path d="M 30 215 Q 260 95 495 180" fill="none" stroke="url(#mudisi-ribbon)" stroke-width="14" stroke-linecap="round" opacity="0.95"/>
+  <path d="M 30 150 Q 260 240 495 125" fill="none" stroke="url(#mudisi-ribbon)" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- MUDISI wordmark -->
+  <text x="260" y="192"
+        font-family="'Barlow Condensed', 'Impact', Arial Narrow, sans-serif"
+        font-weight="900"
+        font-size="105"
+        letter-spacing="-2"
+        text-anchor="middle"
+        fill="url(#mudisi-chrome)"
+        stroke="#000"
+        stroke-width="1.5"
+        paint-order="stroke">
+    MUDISI
+  </text>
+
+  <!-- PARTS & SPARES sub-line -->
+  <g transform="translate(260 232)">
+    <line x1="-120" x2="-54" y1="0" y2="0" stroke="#ffffff" stroke-width="1.5" opacity="0.75"/>
+    <line x1="54" x2="120" y1="0" y2="0" stroke="#ffffff" stroke-width="1.5" opacity="0.75"/>
+    <text x="0" y="6"
+          font-family="'Barlow Condensed', 'Impact', Arial Narrow, sans-serif"
+          font-weight="800"
+          font-size="26"
+          letter-spacing="7"
+          text-anchor="middle"
+          fill="#ffffff">
+      PARTS &amp; SPARES
+    </text>
+  </g>
+
+  <!-- Orange triangle pointer below PARTS & SPARES -->
+  <path d="M 252 248 L 268 248 L 260 258 Z" fill="url(#mudisi-ribbon)"/>
+</svg>

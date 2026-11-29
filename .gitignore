@@ -1,5 +1,8 @@
 .claude/
+.superpowers/
+.astro/
 node_modules/
+dist/
 *.log
 
 # wrangler files

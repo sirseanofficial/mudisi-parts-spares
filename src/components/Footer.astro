@@ -1,0 +1,190 @@
+---
+import { business } from '../data/business';
+
+const year = new Date().getFullYear();
+const mapsQuery = encodeURIComponent(business.address.full);
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
+---
+
+<footer class="site-footer">
+  <div class="hazard-stripe" aria-hidden="true"></div>
+
+  <div class="site-footer__inner container">
+    <div class="site-footer__brand">
+      <div class="site-footer__logo-wrap">
+        <!-- Inline simple wordmark for footer -->
+        <svg viewBox="0 0 220 56" class="site-footer__logo" aria-label="Mudisi Parts & Spares">
+          <defs>
+            <linearGradient id="fchrome" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="0.5" stop-color="#a0a4ad"/>
+              <stop offset="1" stop-color="#ffffff"/>
+            </linearGradient>
+          </defs>
+          <text x="0" y="36"
+                font-family="'Barlow Condensed', 'Impact', sans-serif"
+                font-weight="900"
+                font-size="40"
+                letter-spacing="-0.5"
+                fill="url(#fchrome)">MUDISI</text>
+          <text x="0" y="52"
+                font-family="'Inter', sans-serif"
+                font-weight="700"
+                font-size="10"
+                letter-spacing="4"
+                fill="#8b94a4">PARTS &amp; SPARES</text>
+        </svg>
+      </div>
+      <p class="site-footer__tag">{business.tagline}</p>
+      <p class="site-footer__legal">{business.legalName} · Since 1997</p>
+    </div>
+
+    <div class="site-footer__col">
+      <h4 class="site-footer__h">Contact</h4>
+      <ul class="site-footer__list">
+        <li><a href={`tel:${business.phoneDial}`}>{business.phoneDisplay}</a></li>
+        <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
+        <li><a href={business.whatsappLink} target="_blank" rel="noopener">WhatsApp us</a></li>
+        <li><a href={business.whatsappGroupLink} target="_blank" rel="noopener">Join WhatsApp group</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h4 class="site-footer__h">Visit</h4>
+      <address class="site-footer__address">
+        {business.address.street}<br/>
+        {business.address.suburb}, {business.address.city}<br/>
+        {business.address.country}
+      </address>
+      <ul class="site-footer__list site-footer__hours">
+        <li>{business.hours.weekdays}</li>
+        <li>{business.hours.saturday}</li>
+        <li>{business.hours.sunday}</li>
+      </ul>
+      <a href={directionsUrl} target="_blank" rel="noopener" class="site-footer__link">Get directions →</a>
+    </div>
+
+    <div class="site-footer__col">
+      <h4 class="site-footer__h">Follow</h4>
+      <ul class="site-footer__list">
+        <li><a href={business.socials.facebook.url} target="_blank" rel="noopener">Facebook · 73K</a></li>
+        <li><a href={business.socials.instagram.url} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={business.socials.tiktok.url} target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom container">
+    <p>© {year} {business.legalName}. All rights reserved.</p>
+    <p>
+      Site crafted by <a href="https://novantis.co.zw" target="_blank" rel="noopener">Novantis</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--coal);
+    color: var(--text-dim);
+    padding-top: 0;
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 4rem 2.5rem;
+  }
+
+  .site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .site-footer__logo {
+    width: 180px;
+    height: auto;
+  }
+
+  .site-footer__tag {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    max-width: 22ch;
+    line-height: 1.15;
+  }
+
+  .site-footer__legal {
+    font-size: var(--fs-small);
+    color: var(--text-faint);
+  }
+
+  .site-footer__h {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+  }
+
+  .site-footer__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .site-footer__list a:hover,
+  .site-footer__link:hover {
+    color: var(--amber);
+  }
+
+  .site-footer__address {
+    font-style: normal;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .site-footer__hours {
+    margin-bottom: 1rem;
+    color: var(--text-faint);
+  }
+
+  .site-footer__link {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-small);
+    color: var(--text-faint);
+  }
+
+  .site-footer__bottom a {
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .site-footer__bottom a:hover { color: var(--amber); border-color: var(--amber); }
+
+  @media (min-width: 720px) {
+    .site-footer__inner {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .site-footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>
