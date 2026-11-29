@@ -1,0 +1,361 @@
+---
+/* viewBox 800 × 1000. Projection: lng 16°→x=0, 36°→x=800; lat -15°→y=0, -35°→y=1000.
+ * Johannesburg (28.0°, -26.2°) → 480, 560
+ * Beitbridge   (30.0°, -22.2°) → 560, 360
+ * Harare       (31.0°, -17.8°) → 600, 140
+ */
+---
+
+<section class="route" aria-labelledby="route-h" data-route>
+  <div class="route__bg" aria-hidden="true"></div>
+
+  <div class="container route__inner">
+    <div class="route__copy">
+      <p class="eyebrow">Our supply line</p>
+      <h2 id="route-h" class="route__title">
+        <span class="route__title-line">2,500 km.</span>
+        <span class="route__title-line chrome-text">One handshake per shipment.</span>
+      </h2>
+      <p class="route__sub">
+        Parts source from factories and distributors across South Africa, cross the Limpopo at
+        Beitbridge, and land in your workshop in Harare — usually inside five working days.
+      </p>
+
+      <ol class="route__steps">
+        <li class="route__step" data-step>
+          <span class="route__step-num">01</span>
+          <div>
+            <p class="route__step-h">Sourced in South Africa</p>
+            <p class="route__step-b">Johannesburg, Pretoria and Durban — genuine OEM and quality aftermarket.</p>
+          </div>
+        </li>
+        <li class="route__step" data-step>
+          <span class="route__step-num">02</span>
+          <div>
+            <p class="route__step-h">Across at Beitbridge</p>
+            <p class="route__step-b">Cleared through the Limpopo border post — the same route every week.</p>
+          </div>
+        </li>
+        <li class="route__step" data-step>
+          <span class="route__step-num">03</span>
+          <div>
+            <p class="route__step-h">On your workbench in Harare</p>
+            <p class="route__step-b">Collected in Highlands or delivered to your yard — 2 to 5 days end to end.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="route__map-wrap" role="img" aria-label="Route map from Johannesburg to Harare via Beitbridge">
+      <svg class="route__map" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="route-grad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#f59300"/>
+            <stop offset="1" stop-color="#ffb135"/>
+          </linearGradient>
+          <radialGradient id="pin-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffb135" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#ffb135" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="sea-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(139, 148, 164, 0.08)" stroke-width="1"/>
+          </pattern>
+        </defs>
+
+        <!-- Sea on the east -->
+        <path class="route__sea"
+          d="M 680,0 L 800,0 L 800,1000 L 700,1000 Q 690,900 680,800 Q 670,700 680,600 Q 685,500 690,400 Q 695,300 685,200 Q 678,100 680,0 Z"
+          fill="url(#sea-hatch)"/>
+
+        <!-- Botswana -->
+        <path class="route__country"
+          d="M 160,150 L 380,150 L 468,275 L 476,355 L 480,550 L 160,595 Z"/>
+
+        <!-- Zimbabwe -->
+        <path class="route__country route__country--zw"
+          d="M 380,150 L 520,30 L 672,85 L 680,275 L 660,350 L 540,375 L 476,355 L 468,275 Z"/>
+
+        <!-- South Africa -->
+        <path class="route__country"
+          d="M 60,720 L 40,500 L 160,400 L 160,595 L 476,355 L 540,375 L 620,365 L 636,475 L 644,590 L 664,650 L 600,745 L 540,830 L 420,920 L 220,970 L 80,920 Z"/>
+
+        <!-- Country labels -->
+        <text x="280" y="420" class="route__label route__label--country">BOTSWANA</text>
+        <text x="548" y="230" class="route__label route__label--country">ZIMBABWE</text>
+        <text x="300" y="750" class="route__label route__label--country">SOUTH AFRICA</text>
+        <text x="740" y="500" class="route__label route__label--sea" transform="rotate(90 740 500)">MOZAMBIQUE · INDIAN OCEAN</text>
+
+        <!-- Route path: JHB → Beitbridge → Harare -->
+        <path
+          data-route-path
+          class="route__path"
+          d="M 480,560 C 520,500 540,440 560,360 C 575,300 585,220 600,140"
+          fill="none"
+          stroke="url(#route-grad)"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+
+        <!-- Waypoints -->
+        <g class="route__pins">
+          <g data-waypoint transform="translate(480, 560)">
+            <circle class="route__pin-glow" r="34" fill="url(#pin-glow)"/>
+            <circle class="route__pin-ring" r="14"/>
+            <circle class="route__pin-core" r="6"/>
+            <circle class="route__pin-dot" r="2.2"/>
+            <text class="route__label route__label--pin" x="20" y="5">Johannesburg</text>
+            <text class="route__label route__label--pin-sub" x="20" y="22">Origin</text>
+          </g>
+          <g data-waypoint transform="translate(560, 360)">
+            <circle class="route__pin-glow" r="30" fill="url(#pin-glow)"/>
+            <circle class="route__pin-ring" r="12"/>
+            <circle class="route__pin-core" r="5"/>
+            <circle class="route__pin-dot" r="2"/>
+            <text class="route__label route__label--pin" x="18" y="4">Beitbridge</text>
+            <text class="route__label route__label--pin-sub" x="18" y="21">Border crossing</text>
+          </g>
+          <g data-waypoint transform="translate(600, 140)">
+            <circle class="route__pin-glow" r="38" fill="url(#pin-glow)"/>
+            <circle class="route__pin-ring" r="14"/>
+            <circle class="route__pin-core" r="6"/>
+            <circle class="route__pin-dot" r="2.2"/>
+            <text class="route__label route__label--pin route__label--pin-end" x="-18" y="5">Harare</text>
+            <text class="route__label route__label--pin-sub route__label--pin-end" x="-18" y="22">Your workshop</text>
+          </g>
+        </g>
+
+        <!-- Compass -->
+        <g transform="translate(90, 100)" class="route__compass" aria-hidden="true">
+          <circle r="22" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
+          <path d="M 0,-18 L 4,0 L 0,-4 L -4,0 Z" fill="var(--amber)"/>
+          <path d="M 0,18 L 4,0 L 0,4 L -4,0 Z" fill="var(--text-faint)"/>
+          <text y="-28" text-anchor="middle" class="route__label route__label--compass">N</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .route {
+    position: relative;
+    background: var(--coal);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding-block: 5rem;
+    overflow: hidden;
+  }
+
+  .route__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 30%, rgba(245, 147, 0, 0.06) 0%, transparent 60%),
+      linear-gradient(180deg, var(--coal) 0%, var(--void) 100%);
+    z-index: 0;
+  }
+
+  .route__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  /* Copy column */
+  .route__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0.75rem 0 1.25rem;
+    color: var(--text);
+  }
+  .route__title-line { display: block; }
+
+  .route__sub {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 48ch;
+    margin-bottom: 2rem;
+  }
+
+  .route__steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .route__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 1rem 1rem 1rem 1.1rem;
+    border-left: 2px solid var(--line);
+    background: linear-gradient(90deg, rgba(245, 147, 0, 0.03), transparent);
+    opacity: 0.35;
+    transform: translateX(-6px);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+  .route__step.is-on {
+    opacity: 1;
+    transform: translateX(0);
+    border-left-color: var(--amber);
+  }
+  .route__step-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--amber);
+    line-height: 1;
+    min-width: 2ch;
+  }
+  .route__step-h {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .route__step-b {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* Map column */
+  .route__map-wrap {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-width: 640px;
+    margin-inline: auto;
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    background:
+      linear-gradient(135deg, rgba(10, 14, 22, 0.9), rgba(13, 20, 32, 1));
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+
+  .route__map {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .route__country {
+    fill: #141c2a;
+    stroke: rgba(139, 148, 164, 0.35);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .route__country--zw {
+    fill: #182234;
+    stroke: rgba(245, 147, 0, 0.4);
+  }
+
+  .route__sea { opacity: 0.6; }
+
+  .route__label {
+    font-family: var(--font-display);
+    font-weight: 800;
+    fill: var(--text-faint);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 11px;
+    pointer-events: none;
+  }
+  .route__label--country {
+    font-size: 13px;
+    fill: var(--text-dim);
+    opacity: 0.55;
+  }
+  .route__label--sea {
+    font-size: 10px;
+    fill: var(--text-faint);
+    opacity: 0.6;
+    letter-spacing: 0.4em;
+  }
+  .route__label--pin {
+    font-size: 15px;
+    fill: var(--text);
+    letter-spacing: 0.08em;
+  }
+  .route__label--pin-sub {
+    font-size: 10px;
+    fill: var(--amber);
+    letter-spacing: 0.3em;
+  }
+  .route__label--pin-end { text-anchor: end; }
+  .route__label--compass {
+    font-size: 11px;
+    fill: var(--text-dim);
+    letter-spacing: 0.15em;
+  }
+
+  /* Route path: initial dasharray set via JS using getTotalLength() */
+  .route__path {
+    filter: drop-shadow(0 0 6px rgba(245, 147, 0, 0.35));
+  }
+
+  /* Waypoint pins */
+  [data-waypoint] {
+    opacity: 0;
+    transform-origin: center;
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+  }
+  [data-waypoint] text { opacity: 0; transition: opacity var(--dur-base) var(--ease-out) 0.15s; }
+  [data-waypoint].is-on { opacity: 1; }
+  [data-waypoint].is-on text { opacity: 1; }
+
+  .route__pin-glow { opacity: 0.7; }
+  .route__pin-ring {
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 2;
+  }
+  .route__pin-core {
+    fill: var(--amber);
+  }
+  .route__pin-dot {
+    fill: var(--amber-ink);
+  }
+
+  /* Reduced motion — always show */
+  @media (prefers-reduced-motion: reduce) {
+    .route__step { opacity: 1; transform: none; border-left-color: var(--amber); }
+    [data-waypoint] { opacity: 1; }
+    [data-waypoint] text { opacity: 1; }
+  }
+
+  @media (min-width: 900px) {
+    .route { padding-block: 8rem; }
+    .route__inner {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+    }
+    .route__copy {
+      position: sticky;
+      top: 100px;
+    }
+    .route__map-wrap { margin-inline: 0; }
+  }
+</style>
+
+<script>
+  import { initRouteMap } from '../../scripts/route-map';
+  initRouteMap(document.querySelector('[data-route]'));
+</script>
