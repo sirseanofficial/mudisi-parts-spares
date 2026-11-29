@@ -16,6 +16,8 @@ export function initStatsCounter(root: Element | null): void {
 
   const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
+  for (const el of nodes) el.textContent = '0';
+
   const run = (el: HTMLElement) => {
     const target = Number(el.dataset.countTo ?? '0');
     const duration = 1200;

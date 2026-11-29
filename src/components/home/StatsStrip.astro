@@ -7,10 +7,13 @@ const stats = getStats();
   <div class="container stats__grid">
     {stats.map((s) => (
       <div class="stats__tile">
-        <div class="stats__num-wrap">
-          {s.prefix && <span class="stats__prefix">{s.prefix}</span>}
-          <span class="stats__num chrome-text" data-count-to={s.value}>0</span>
-          {s.suffix && <span class="stats__suffix">{s.suffix}</span>}
+        <div
+          class="stats__num-wrap"
+          aria-label={`${s.prefix ?? ''}${s.value}${s.suffix ?? ''} ${s.label}`}
+        >
+          {s.prefix && <span class="stats__prefix" aria-hidden="true">{s.prefix}</span>}
+          <span class="stats__num chrome-text" data-count-to={s.value} aria-hidden="true">{s.value}</span>
+          {s.suffix && <span class="stats__suffix" aria-hidden="true">{s.suffix}</span>}
         </div>
         <p class="stats__label">{s.label}</p>
       </div>
