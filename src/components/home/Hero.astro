@@ -1,6 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import heroImg from '../../assets/photos/hero-mining-truck.jpg';
+import { getStats } from '../../data/stats';
+import { brands } from '../../data/brands';
+
+const years = getStats()[0].value;
 ---
 
 <section class="hero" data-hero>
@@ -37,9 +41,9 @@ import heroImg from '../../assets/photos/hero-mining-truck.jpg';
   </div>
 
   <div class="hero__meta" aria-hidden="true">
-    <span class="hero__meta-item">29 yrs</span>
+    <span class="hero__meta-item">{years} yrs</span>
     <span class="hero__meta-dot"></span>
-    <span class="hero__meta-item">19 brands</span>
+    <span class="hero__meta-item">{brands.length} brands</span>
     <span class="hero__meta-dot"></span>
     <span class="hero__meta-item">SA → Harare · 2–5 days</span>
   </div>

@@ -37,7 +37,7 @@ const icons: Record<string, string> = {
                 <h3 class="cat-card__name">{cat.name}</h3>
                 <p class="cat-card__blurb">{cat.blurb}</p>
                 <p class="cat-card__meta">
-                  <span>{cat.examples.length}+ items</span>
+                  <span>Example stock</span>
                   <span class="cat-card__sep" aria-hidden="true">·</span>
                   <span class="cat-card__hint">
                     <span class="cat-card__hint-closed">Show stock →</span>
@@ -56,7 +56,7 @@ const icons: Record<string, string> = {
                   </li>
                 ))}
               </ul>
-              <a href="/request" class="btn btn-amber cat-card__cta">Request a {cat.name.toLowerCase().replace(/s$/, '')} →</a>
+              <a href={`/request?category=${cat.slug}`} class="btn btn-amber cat-card__cta">Request {cat.name.toLowerCase()} →</a>
             </div>
           </details>
         </li>
