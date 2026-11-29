@@ -165,6 +165,26 @@ p { text-wrap: pretty; }
   transform: translateY(-1px);
 }
 
+/* ========= Scroll progress indicator ========= */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: transparent;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.scroll-progress__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(245, 147, 0, 0.6);
+  transform-origin: left center;
+}
+
 /* ========= Reduced motion ========= */
 
 @media (prefers-reduced-motion: reduce) {
