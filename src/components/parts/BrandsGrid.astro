@@ -1,0 +1,187 @@
+---
+import { brandsByTier } from '../../data/brands';
+
+const groups = [
+  { tier: 'heavy' as const, label: 'Heavy fleet', sub: 'Trucks · buses · earthmovers', brands: brandsByTier.heavy },
+  { tier: 'light' as const, label: 'Light fleet', sub: 'Bakkies · 4×4 · SUVs', brands: brandsByTier.light },
+];
+---
+
+<section class="brands-sec" aria-labelledby="brands-h">
+  <div class="container">
+    <header class="brands-sec__head">
+      <p class="eyebrow">By make</p>
+      <h2 id="brands-h" class="brands-sec__title">
+        {brandsByTier.heavy.length + brandsByTier.light.length} marques we stock parts for.
+      </h2>
+      <p class="brands-sec__sub">
+        Grouped by what they do for a living. If yours isn&apos;t here, it&apos;s probably on the way — ask.
+      </p>
+    </header>
+
+    {groups.map((g) => (
+      <div class="brands-sec__group">
+        <div class="brands-sec__group-head">
+          <span class="brands-sec__tier">{g.label}</span>
+          <span class="brands-sec__tier-sub">{g.sub}</span>
+          <span class="brands-sec__count">{g.brands.length} brands</span>
+        </div>
+
+        <ul class={`brands-grid brands-grid--${g.tier}`}>
+          {g.brands.map((b) => (
+            <li class="brand-tile">
+              <a href={`/request?brand=${b.slug}`} class="brand-tile__link">
+                <span class="brand-tile__name">{b.name}</span>
+                <span class="brand-tile__accent" aria-hidden="true"></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .brands-sec {
+    background: var(--coal);
+    padding-block: 5rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brands-sec__head {
+    max-width: 60ch;
+    margin-bottom: 3rem;
+  }
+
+  .brands-sec__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0.75rem 0;
+    color: var(--text);
+  }
+
+  .brands-sec__sub {
+    color: var(--text-dim);
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  /* Groups */
+  .brands-sec__group + .brands-sec__group {
+    margin-top: 2.5rem;
+  }
+
+  .brands-sec__group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.25rem;
+  }
+
+  .brands-sec__tier {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .brands-sec__tier-sub {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+  .brands-sec__count {
+    margin-left: auto;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  /* Grid */
+  .brands-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .brand-tile {
+    background: var(--coal-2);
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .brands-grid--light .brand-tile {
+    background: #0f1724;
+  }
+
+  .brand-tile__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 88px;
+    padding: 1rem 0.75rem;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .brand-tile__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    background: linear-gradient(180deg, #ffffff 0%, #c7ccd4 48%, #8a9099 60%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .brand-tile__accent {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 10px;
+    height: 2px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .brand-tile__link:hover {
+    background: rgba(245, 147, 0, 0.08);
+  }
+  .brand-tile__link:hover .brand-tile__accent { transform: scaleX(1); }
+  .brand-tile__link:hover .brand-tile__name { transform: translateY(-1px); }
+  .brand-tile__link:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: -2px;
+  }
+
+  @media (min-width: 640px) {
+    .brands-grid { grid-template-columns: repeat(3, 1fr); }
+    .brand-tile__link { min-height: 100px; }
+  }
+  @media (min-width: 900px) {
+    .brands-grid--heavy { grid-template-columns: repeat(5, 1fr); }
+    .brands-grid--light { grid-template-columns: repeat(5, 1fr); }
+    .brand-tile__link { min-height: 120px; }
+  }
+</style>

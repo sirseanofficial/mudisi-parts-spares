@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryGrid from '../components/parts/CategoryGrid.astro';
+import BrandsGrid from '../components/parts/BrandsGrid.astro';
+import { categories } from '../data/categories';
+import { brands } from '../data/brands';
+
+const title = 'Parts Catalogue — Truck, Bus & 4×4 Parts | Mudisi Parts & Spares';
+const description =
+  'Browse the full Mudisi catalogue — engine, brake, suspension, transmission, electrical, filtration and body parts for ' +
+  `${brands.length} major truck and 4×4 marques. Sourced from South Africa, delivered to Harare in 2–5 days.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Hero strip -->
+  <section class="parts-hero">
+    <div class="parts-hero__pattern" aria-hidden="true"></div>
+    <div class="container parts-hero__inner">
+      <p class="eyebrow">Parts catalogue</p>
+      <h1 class="parts-hero__title">
+        Everything we stock, <span class="chrome-text">from SHACMAN to Toyota.</span>
+      </h1>
+      <p class="parts-hero__sub">
+        {categories.length} families of parts. {brands.length} marques of truck, bus and 4×4. One number to call
+        when the one you need is the one we haven&apos;t seen yet.
+      </p>
+      <div class="parts-hero__stats">
+        <div class="parts-hero__stat">
+          <span class="parts-hero__stat-num">{categories.length}</span>
+          <span class="parts-hero__stat-lbl">Part categories</span>
+        </div>
+        <div class="parts-hero__stat">
+          <span class="parts-hero__stat-num">{brands.length}</span>
+          <span class="parts-hero__stat-lbl">Brands supplied</span>
+        </div>
+        <div class="parts-hero__stat">
+          <span class="parts-hero__stat-num">2–5</span>
+          <span class="parts-hero__stat-lbl">Day delivery</span>
+        </div>
+      </div>
+    </div>
+    <div class="hazard-stripe" aria-hidden="true"></div>
+  </section>
+
+  <CategoryGrid />
+  <BrandsGrid />
+
+  <!-- Closing CTA band -->
+  <section class="parts-cta">
+    <div class="parts-cta__pattern" aria-hidden="true"></div>
+    <div class="container parts-cta__inner">
+      <h2 class="parts-cta__title">Can&apos;t see what you need?</h2>
+      <p class="parts-cta__sub">
+        Send us the part number, a photo or just the symptom. We&apos;ll come back with options and pricing.
+      </p>
+      <div class="parts-cta__btns">
+        <a href="/request" class="btn btn-dark parts-cta__btn">Request a part →</a>
+        <a href="https://wa.me/263783925536" target="_blank" rel="noopener" class="btn btn-ghost parts-cta__ghost">WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero strip */
+  .parts-hero {
+    position: relative;
+    background: linear-gradient(180deg, var(--coal) 0%, var(--void) 100%);
+    padding-block: 6rem 4rem;
+    overflow: hidden;
+  }
+  .parts-hero__pattern {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(245, 147, 0, 0.08) 0%, transparent 55%),
+      repeating-linear-gradient(90deg, rgba(139, 148, 164, 0.03) 0 1px, transparent 1px 40px);
+  }
+  .parts-hero__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .parts-hero__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0.75rem 0 1.25rem;
+    color: var(--text);
+    max-width: 18ch;
+  }
+  .parts-hero__sub {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    line-height: 1.55;
+    max-width: 55ch;
+    margin-bottom: 2.5rem;
+  }
+  .parts-hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .parts-hero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .parts-hero__stat-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--amber);
+  }
+  .parts-hero__stat-lbl {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* Closing CTA band */
+  .parts-cta {
+    position: relative;
+    background: var(--amber);
+    color: var(--amber-ink);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .parts-cta__pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 24px);
+    z-index: -1;
+  }
+  .parts-cta__inner {
+    padding-block: 4rem;
+    text-align: center;
+  }
+  .parts-cta__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .parts-cta__sub {
+    font-size: 1.1rem;
+    line-height: 1.55;
+    max-width: 50ch;
+    margin: 0 auto 2rem;
+    opacity: 0.88;
+  }
+  .parts-cta__btns {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .parts-cta__ghost {
+    color: var(--amber-ink);
+    border-color: var(--amber-ink);
+  }
+  .parts-cta__ghost:hover {
+    background: var(--amber-ink);
+    color: var(--amber);
+  }
+
+  @media (min-width: 900px) {
+    .parts-hero { padding-block: 8rem 5rem; }
+  }
+</style>
