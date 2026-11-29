@@ -1,0 +1,422 @@
+---
+import { business } from '../../data/business';
+
+const phoneTarget = business.phoneDial;
+---
+
+<section class="rfq" aria-labelledby="rfq-h">
+  <div class="container">
+    <div class="rfq__shell">
+      <header class="rfq__head">
+        <p class="eyebrow">Request a part</p>
+        <h2 id="rfq-h" class="rfq__title">
+          Four short steps. <span class="chrome-text">Then WhatsApp.</span>
+        </h2>
+        <p class="rfq__sub">
+          No account, no spam. We&apos;ll come back with options, pricing and lead time — usually within the hour on a weekday.
+        </p>
+      </header>
+
+      <div class="rfq__form" data-request-form>
+        <!-- Progress -->
+        <ol class="rfq__progress" aria-hidden="true">
+          <li class="rfq__progress-step is-active" data-progress-step><span>01</span>Vehicle</li>
+          <li class="rfq__progress-step" data-progress-step><span>02</span>Part</li>
+          <li class="rfq__progress-step" data-progress-step><span>03</span>Details</li>
+          <li class="rfq__progress-step" data-progress-step><span>04</span>Review</li>
+        </ol>
+        <div class="rfq__bar" aria-hidden="true">
+          <span class="rfq__bar-fill" data-progress-bar></span>
+        </div>
+
+        <!-- Step 1: Vehicle -->
+        <fieldset class="rfq__step" data-step="1">
+          <legend class="rfq__legend">What are you driving?</legend>
+          <div class="rfq__grid">
+            <label class="rfq__field">
+              <span class="rfq__label">Make</span>
+              <select class="rfq__input" data-field="vehicleBrand"></select>
+            </label>
+            <label class="rfq__field">
+              <span class="rfq__label">Model</span>
+              <select class="rfq__input" data-field="vehicleModel" disabled></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Step 2: Part -->
+        <fieldset class="rfq__step" data-step="2" hidden>
+          <legend class="rfq__legend">What do you need?</legend>
+          <div class="rfq__grid">
+            <label class="rfq__field">
+              <span class="rfq__label">Part category</span>
+              <select class="rfq__input" data-field="category"></select>
+            </label>
+            <label class="rfq__field">
+              <span class="rfq__label">Item</span>
+              <select class="rfq__input" data-field="item" disabled></select>
+            </label>
+          </div>
+          <label class="rfq__field rfq__field--full">
+            <span class="rfq__label">Part number or notes <span class="rfq__optional">(optional)</span></span>
+            <textarea class="rfq__input rfq__textarea" data-field="notes" rows="3"
+              placeholder="e.g. Hilux 2.4 GD-6, 2018 — need front brake discs, part no. 43512-0K150"></textarea>
+          </label>
+        </fieldset>
+
+        <!-- Step 3: Details -->
+        <fieldset class="rfq__step" data-step="3" hidden>
+          <legend class="rfq__legend">How do we reach you?</legend>
+          <div class="rfq__grid">
+            <label class="rfq__field">
+              <span class="rfq__label">Name</span>
+              <input class="rfq__input" type="text" autocomplete="name" data-field="name" />
+            </label>
+            <label class="rfq__field">
+              <span class="rfq__label">Phone</span>
+              <input class="rfq__input" type="tel" autocomplete="tel" inputmode="tel" data-field="phone" placeholder="+263 7X XXX XXXX" />
+            </label>
+          </div>
+          <label class="rfq__field rfq__field--full">
+            <span class="rfq__label">Email <span class="rfq__optional">(optional)</span></span>
+            <input class="rfq__input" type="email" autocomplete="email" data-field="email" />
+          </label>
+        </fieldset>
+
+        <!-- Step 4: Review -->
+        <fieldset class="rfq__step" data-step="4" hidden>
+          <legend class="rfq__legend">Does this look right?</legend>
+          <dl class="rfq__review">
+            <div class="rfq__review-row">
+              <dt>Vehicle</dt>
+              <dd data-review="vehicle">—</dd>
+            </div>
+            <div class="rfq__review-row">
+              <dt>Part</dt>
+              <dd data-review="part">—</dd>
+            </div>
+            <div class="rfq__review-row" data-review="notesRow" hidden>
+              <dt>Notes</dt>
+              <dd data-review="notes"></dd>
+            </div>
+            <div class="rfq__review-row">
+              <dt>Name</dt>
+              <dd data-review="name">—</dd>
+            </div>
+            <div class="rfq__review-row">
+              <dt>Phone</dt>
+              <dd data-review="phone">—</dd>
+            </div>
+            <div class="rfq__review-row" data-review="emailRow" hidden>
+              <dt>Email</dt>
+              <dd data-review="email"></dd>
+            </div>
+          </dl>
+          <p class="rfq__hint">
+            Tapping the button opens WhatsApp with your request pre-filled. You still have to hit send.
+          </p>
+        </fieldset>
+
+        <p class="rfq__error" role="alert" data-form-error hidden></p>
+
+        <div class="rfq__nav">
+          <button type="button" class="btn btn-ghost rfq__nav-btn" data-nav="prev">← Back</button>
+          <button type="button" class="btn btn-amber rfq__nav-btn" data-nav="next">Continue →</button>
+          <a
+            class="btn btn-amber rfq__submit"
+            data-submit-link
+            href={`https://wa.me/${phoneTarget.replace(/\D+/g, '')}`}
+            target="_blank"
+            rel="noopener"
+          >
+            Send on WhatsApp →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRequestForm } from '../../scripts/request-form';
+  import { vehicleModelsByBrand } from '../../data/inventory';
+  import { categories } from '../../data/categories';
+  import { brands } from '../../data/brands';
+  import { business } from '../../data/business';
+
+  const root = document.querySelector<HTMLElement>('[data-request-form]');
+  if (root) {
+    const itemsByCategory: Record<string, string[]> = Object.fromEntries(
+      categories.map((c) => [c.name, [...c.examples]])
+    );
+    const brandNameBySlug: Record<string, string> = Object.fromEntries(
+      brands.map((b) => [b.slug, b.name])
+    );
+    initRequestForm({
+      root,
+      targetPhone: business.phoneDial,
+      modelsByBrand: vehicleModelsByBrand,
+      itemsByCategory,
+      brandNameBySlug,
+    });
+  }
+</script>
+
+<style>
+  .rfq {
+    background: var(--void);
+    padding-block: 4rem;
+  }
+
+  .rfq__shell {
+    max-width: 920px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, var(--coal) 0%, var(--coal-2) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 2rem;
+    position: relative;
+  }
+  .rfq__shell::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(245, 147, 0, 0.5), transparent 40%, rgba(245, 147, 0, 0.25) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .rfq__head {
+    margin-bottom: 2rem;
+    max-width: 55ch;
+  }
+  .rfq__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    margin: 0.5rem 0 0.75rem;
+    color: var(--text);
+  }
+  .rfq__sub {
+    color: var(--text-dim);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  /* Progress */
+  .rfq__progress {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    counter-reset: step;
+  }
+  .rfq__progress-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--line);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .rfq__progress-step span {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+  .rfq__progress-step.is-active {
+    color: var(--amber);
+    border-top-color: var(--amber);
+  }
+  .rfq__progress-step.is-active span { color: var(--amber); }
+  .rfq__progress-step.is-done {
+    color: var(--text-dim);
+    border-top-color: rgba(245, 147, 0, 0.5);
+  }
+
+  .rfq__bar {
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+  .rfq__bar-fill {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--amber);
+    box-shadow: 0 0 10px rgba(245, 147, 0, 0.45);
+    transition: width var(--dur-base) var(--ease-out);
+  }
+
+  /* Step */
+  .rfq__step {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.5rem;
+  }
+  .rfq__legend {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 1rem;
+    padding: 0;
+  }
+
+  .rfq__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .rfq__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .rfq__field--full { margin-top: 0.25rem; }
+  .rfq__label {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .rfq__optional {
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+    text-transform: none;
+    font-weight: 500;
+  }
+
+  .rfq__input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    background: var(--void);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    padding: 0.85rem 1rem;
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+  }
+  select.rfq__input {
+    background-image: linear-gradient(45deg, transparent 50%, var(--amber) 50%),
+                      linear-gradient(135deg, var(--amber) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 2.25rem;
+  }
+  .rfq__textarea {
+    resize: vertical;
+    min-height: 88px;
+  }
+  .rfq__input:focus {
+    outline: none;
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(245, 147, 0, 0.2);
+  }
+  .rfq__input:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Review */
+  .rfq__review {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0 0 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .rfq__review-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rfq__review-row dt {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0;
+  }
+  .rfq__review-row dd {
+    margin: 0;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .rfq__hint {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .rfq__error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+    padding: 0.75rem 1rem;
+    border-radius: var(--r-sm);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Nav */
+  .rfq__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line);
+  }
+  .rfq__nav-btn {
+    min-width: 120px;
+    justify-content: center;
+  }
+
+  .rfq__submit {
+    min-width: 120px;
+    justify-content: center;
+  }
+  .rfq__submit[hidden] { display: none; }
+  .rfq__nav-btn[hidden] { display: none; }
+
+  @media (min-width: 640px) {
+    .rfq__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .rfq { padding-block: 6rem; }
+    .rfq__shell { padding: 3rem; }
+  }
+</style>
